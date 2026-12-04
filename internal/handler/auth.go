@@ -12,9 +12,11 @@ type demoAccount struct {
 	role     string
 }
 
+// 注意：media_demo 的 subject_id 与 advertiser 一样用 1 —— 演示环境只有一个广告主实体
+// 和一个媒体实体，subject_id 直接作为 advertiser.id / media.id 参与外键，不能各自为政。
 var demoAccounts = map[string]demoAccount{
 	"adv_demo":   {password: "demo1234", id: 1, role: RoleAdvertiser},
-	"media_demo": {password: "demo1234", id: 2, role: RoleMedia},
+	"media_demo": {password: "demo1234", id: 1, role: RoleMedia},
 	"admin_demo": {password: "demo1234", id: 3, role: RoleAdmin},
 }
 

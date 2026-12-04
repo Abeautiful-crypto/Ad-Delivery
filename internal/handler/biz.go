@@ -22,6 +22,46 @@ func roleOf(c *gin.Context) string {
 	return role
 }
 
+// rechargeAccount 广告主充值：写 recharge_record 并原子更新余额。
+// 账户 ID 只取 JWT subject，请求体里的任何 account_id 都不参与。
+func (d Deps) rechargeAccount(c *gin.Context) {
+	if d.Accounts == nil {
+		Fail(c, 501, CodeInternal, "account service requires DB_DRIVER=mysql")
+		return
+	}
+	var uri struct {
+		ID int64 `uri:"id"`
+	}
+	if err := c.ShouldBindUri(&uri); err != nil || uri.ID <= 0 {
+		Fail(c, 400, CodeInvalidArgument, "invalid account id")
+		return
+	}
+	if uri.ID != subjectID(c) {
+		// 只能给自身上分，越权一律拒绝（铁律 10：权限只认 JWT）。
+		Fail(c, 403, CodeForbidden, "cannot recharge another account")
+		return
+	}
+	var req struct {
+		Amount  string `json:"amount"`
+		Channel string `json:"channel"`
+	}
+	if err := c.ShouldBindJSON(&req); err != nil {
+		Fail(c, 400, CodeInvalidArgument, "invalid recharge body")
+		return
+	}
+	amount, err := decimal.NewFromString(req.Amount)
+	if err != nil || !amount.IsPositive() {
+		Fail(c, 400, CodeInvalidArgument, "amount must be a positive decimal string")
+		return
+	}
+	acc, rec, err := d.Accounts.Recharge(c.Request.Context(), subjectID(c), amount, req.Channel)
+	if err != nil {
+		mapServiceError(c, err)
+		return
+	}
+	OK(c, gin.H{"account": acc, "record": rec})
+}
+
 // createCampaign 广告主创建计划。
 func (d Deps) createCampaign(c *gin.Context) {
 	if d.Campaigns == nil {

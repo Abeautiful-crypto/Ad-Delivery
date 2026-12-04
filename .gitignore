@@ -30,6 +30,9 @@ web/*/dist/
 adv-before.yaml
 *.log
 
+# 本地素材落盘目录（运行时产物，不入库）
+data/
+
 # Go workspace file
 go.work
 go.work.sum

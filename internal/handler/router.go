@@ -28,6 +28,8 @@ type Deps struct {
 	Events       EventSink
 	Contracts    *service.ContractService
 	Campaigns    *service.CampaignService
+	Accounts     *service.AccountService
+	State        StateSyncer
 }
 
 func (d Deps) authMW() gin.HandlerFunc {
@@ -91,25 +93,38 @@ func NewRouter(deps Deps) *gin.Engine {
 	adv := v1.Group("/advertiser", deps.authMW(), deps.roleMW(RoleAdvertiser))
 	{
 		adv.POST("/accounts", notImplemented)
-		adv.POST("/accounts/:id/recharge", notImplemented)
+		// 充值走真实账务：写 recharge_record + 更新余额（余额只由这里变更）。
+		// 路径中的 id 必须等于 JWT subject，否则视为越权。
+		adv.POST("/accounts/:id/recharge", deps.rechargeAccount)
 		adv.POST("/campaigns", deps.createCampaign)
 		adv.GET("/campaigns/:id", deps.getCampaign)
 		adv.POST("/units", notImplemented)
 		adv.POST("/creatives", notImplemented)
 		adv.POST("/contracts", deps.createContract)
 		adv.POST("/contracts/:id/withdraw", notImplemented)
+		// 原型整份状态同步：计划/单元/创意的提交动作落 MySQL。
+		adv.GET("/sync", deps.advertiserPull)
+		adv.PUT("/sync", deps.advertiserPush)
+		// 创意素材上传：返回 object_key，数据库只存 key 不存二进制。
+		adv.POST("/assets", deps.uploadAsset)
 	}
 
 	media := v1.Group("/media", deps.authMW(), deps.roleMW(RoleMedia))
 	{
 		media.POST("/slots", notImplemented)
 		media.POST("/contracts/:id/confirm", deps.confirmContract)
+		// 广告位注册/改底价/删除的提交动作落 MySQL。
+		media.GET("/sync", deps.mediaPull)
+		media.PUT("/sync", deps.mediaPush)
 	}
 
 	admin := v1.Group("/admin", deps.authMW(), deps.roleMW(RoleAdmin))
 	{
 		// 平台只监督履约：没有 POST /admin/contracts（发起合约属广告主）。
 		admin.POST("/audits/:creativeId/decision", notImplemented)
+		// 审核结论（创意审核、广告位审核）落 MySQL。
+		admin.GET("/sync", deps.adminPull)
+		admin.PUT("/sync", deps.adminPush)
 	}
 
 	open := v1.Group("/open")
@@ -117,6 +132,10 @@ func NewRouter(deps Deps) *gin.Engine {
 		// C 端 / SDK：无 JWT，后续以 X-App-Key 校验。
 		open.POST("/bid", notImplemented)
 		open.POST("/events", deps.reportEvent)
+		// 可投放结构（广告位/计划/单元/创意），C 端启动时拉取。
+		open.GET("/feed", deps.openFeed)
+		// 素材公开读取（只读、key 白名单校验）。
+		open.GET("/assets/:key", deps.serveAsset)
 	}
 
 	// 四端页面：直接返回对应原型 HTML（单文件、CSS/JS/素材全部内联），

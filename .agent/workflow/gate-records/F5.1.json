@@ -8,7 +8,7 @@
   ],
   "acceptance": [],
   "result": "PASS",
-  "at": "2026-12-04T12:07:17+08:00",
+  "at": "2026-12-04T16:44:04+08:00",
   "checks": [
     {
       "name": "S1 前置功能点",
@@ -41,13 +41,13 @@
       "name": "coverage",
       "cmd": "make coverage",
       "exit": 0,
-      "output": "\tUploadCreative\t\t\t90.0%\ngithub.com/yunhesheng/ad-delivery/internal/store/object.go:78:\t\t\tPresignQualification\t\t100.0%\ngithub.com/yunhesheng/ad-delivery/pkg/response/response.go:37:\t\t\tRequestIDFrom\t\t\t100.0%\ngithub.com/yunhesheng/ad-delivery/pkg/response/response.go:47:\t\t\tOK\t\t\t\t100.0%\ngithub.com/yunhesheng/ad-delivery/pkg/response/response.go:57:\t\t\tFail\t\t\t\t100.0%\ntotal:\t\t\t\t\t\t\t\t\t\t(statements)\t\t\t73.2%"
+      "output": "\tUploadCreative\t\t\t90.0%\ngithub.com/yunhesheng/ad-delivery/internal/store/object.go:78:\t\t\tPresignQualification\t\t100.0%\ngithub.com/yunhesheng/ad-delivery/pkg/response/response.go:37:\t\t\tRequestIDFrom\t\t\t100.0%\ngithub.com/yunhesheng/ad-delivery/pkg/response/response.go:47:\t\t\tOK\t\t\t\t100.0%\ngithub.com/yunhesheng/ad-delivery/pkg/response/response.go:57:\t\t\tFail\t\t\t\t100.0%\ntotal:\t\t\t\t\t\t\t\t\t\t(statements)\t\t\t45.1%"
     },
     {
       "name": "all_tests",
       "cmd": "go test -race -count=1 ./...",
       "exit": 0,
-      "output": "ivery/internal/event\t2.137s\nok  \tgithub.com/yunhesheng/ad-delivery/internal/handler\t1.963s\nok  \tgithub.com/yunhesheng/ad-delivery/internal/middleware\t5.745s\nok  \tgithub.com/yunhesheng/ad-delivery/internal/model\t1.647s\nok  \tgithub.com/yunhesheng/ad-delivery/internal/service\t3.381s\nok  \tgithub.com/yunhesheng/ad-delivery/internal/store\t3.486s\nok  \tgithub.com/yunhesheng/ad-delivery/pkg/response\t5.453s"
+      "output": "nal/handler\t1.952s\nok  \tgithub.com/yunhesheng/ad-delivery/internal/middleware\t5.184s\nok  \tgithub.com/yunhesheng/ad-delivery/internal/model\t1.686s\nok  \tgithub.com/yunhesheng/ad-delivery/internal/service\t3.113s\nok  \tgithub.com/yunhesheng/ad-delivery/internal/store\t3.094s\nok  \tgithub.com/yunhesheng/ad-delivery/internal/store/mysqlstore\t2.209s\nok  \tgithub.com/yunhesheng/ad-delivery/pkg/response\t4.751s"
     }
   ],
   "notes": "由 scripts/feature_gate.py 自动生成，禁止手改"
