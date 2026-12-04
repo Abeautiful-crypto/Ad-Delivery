@@ -1,0 +1,393 @@
+<!doctype html>
+<!-- 云合生科技 · C端用户。独立文件，与其他端共用本机存储实现跨端联动。 -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>云合生 · C端用户</title>
+<style>
+:root{--green:#087d62;--soft:#e9f5ef;--ink:#202e35;--muted:#62716e;--line:#e6ece9;--bg:#f5f7f8}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:14px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}button,input,select{font:inherit}button,a,input,select{outline-offset:3px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--green)}button{cursor:pointer;min-height:44px;border:1px solid var(--line);border-radius:7px;background:#fff;padding:8px 15px;color:var(--ink)}button:hover{background:#f0f7f3}button:disabled{cursor:not-allowed;background:#f3f5f4;color:#69746e}button.primary{background:var(--green);border-color:var(--green);color:#fff}a{color:var(--green)}.icon{width:20px;height:20px;flex-shrink:0;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+header{height:76px;display:flex;align-items:center;background:#fff;border-bottom:1px solid var(--line);padding:0 27px;gap:34px;position:sticky;top:0;z-index:10}.brand{display:flex;align-items:center;gap:11px;width:195px;flex-shrink:0}.logo{width:37px;height:37px;border-radius:10px;background:var(--green);display:grid;place-items:center;color:white;font-size:26px;font-weight:700}.brand strong{font-size:21px;letter-spacing:2px}.brand small{display:block;font-size:10px;letter-spacing:2.5px;color:var(--muted);line-height:1}.roles{display:flex;height:100%;gap:12px}.roles button{border:0;border-radius:0;background:none;min-width:114px;color:var(--muted);position:relative;display:flex;gap:8px;align-items:center;justify-content:center}.roles button.on{color:var(--green);font-weight:650}.roles button.on:after{content:"";position:absolute;bottom:0;left:12px;right:12px;height:3px;background:var(--green)}.header-right{margin-left:auto;display:flex;align-items:center;gap:14px;white-space:nowrap}.pill{font-size:12px;border-radius:5px;background:var(--soft);color:#08734e;padding:3px 8px;display:inline-block}.avatar{background:#e6eeea;color:#356250;border-radius:50%;width:33px;height:33px;display:inline-grid;place-items:center}
+.shell{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 76px)}aside{background:#fff;border-right:1px solid var(--line);padding:26px 15px;display:flex;flex-direction:column;gap:5px}aside .label{color:var(--muted);font-size:12px;padding:0 15px 12px;letter-spacing:1px}aside button{text-align:left;display:flex;align-items:center;gap:12px;border:0;padding:10px 15px;background:transparent;color:#53645f}aside button.on{background:var(--soft);color:var(--green);font-weight:650}aside button .arrow{margin-left:auto}aside .bottom{margin-top:auto;padding-top:55px}.side-note{border:1px solid var(--line);border-radius:8px;padding:12px;font-size:12px;color:var(--muted);margin:15px 4px}.side-note b{display:block;color:var(--ink);font-size:14px;margin-bottom:5px}
+main{padding:23px 30px 20px;min-width:0;max-width:1800px;width:100%;margin:0 auto;align-self:start}.crumb{font-size:12px;color:var(--muted);margin-bottom:20px}.title-row{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:23px}.title-row h1{font-size:26px;margin:0 0 4px;font-weight:650;letter-spacing:.5px}.sub{color:var(--muted);margin:0;font-size:14px}.actions,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.guide{border:1px solid #cee7db;background:linear-gradient(100deg,#eaf5ee,#f5faf7);border-radius:9px;padding:18px 21px;margin-bottom:23px;display:flex;align-items:center;gap:15px}.guide-icon{height:40px;width:40px;flex-shrink:0;border-radius:10px;background:#d9eee1;display:grid;place-items:center;color:var(--green)}.guide strong{font-size:15px}.guide p{margin:3px 0 0;color:#52675b;font-size:14px}.guide button{margin-left:auto;white-space:nowrap}.steps{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;font-size:12px;color:#5a6d61}.steps .done{color:var(--green)}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;margin-bottom:22px}.stat,.card{background:#fff;border:1px solid var(--line);border-radius:9px}.stat{padding:20px}.stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted)}.stat-top .icon{color:#568e77}.stat .num{font-size:30px;font-weight:650;margin:12px 0 5px;font-variant-numeric:tabular-nums;letter-spacing:-.6px}.stat .foot{color:var(--muted);font-size:12px}.stat .foot b{color:var(--green);font-weight:500;margin-right:8px}.grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(290px,1fr);gap:20px;margin-bottom:22px}.card{padding:21px;margin-bottom:20px;min-width:0}.grid>.card{margin-bottom:0}.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px}.card h2{font-size:16px;margin:0;font-weight:650}.code{font-size:12px;font-weight:400;color:var(--muted);margin-left:8px}.seg{display:flex;gap:3px;background:#f5f7f6;padding:3px;border-radius:5px}.seg button{min-height:30px;padding:3px 11px;border:0;background:transparent;font-size:12px}.seg button.on{background:white;box-shadow:0 1px 4px #0000000d;color:var(--green)}.legend{font-size:12px;display:flex;gap:19px;color:var(--muted)}.dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:var(--green);margin-right:7px}.dot.blue{background:#658bce}.chart{height:200px;width:100%;margin-top:15px}.chart text{font-size:12px;fill:#64746e}.chart line{stroke:#e8eeeb;stroke-dasharray:4}.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 8px;margin:23px 0 10px}.quick{padding:2px;border:0;display:flex;align-items:center;flex-direction:column;gap:9px;color:#52625a;background:none}.quick .tile{width:43px;height:43px;background:#edf5f0;border-radius:11px;color:#27845f;display:grid;place-items:center}.quick:nth-child(2n) .tile{background:#eef3fc;color:#5b7cba}.quick:nth-child(3n) .tile{background:#f9f3e9;color:#a7803d}.quick span{font-size:12px}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-size:14px}th{font-weight:400;color:var(--muted);background:#f8faf9;font-size:12px}th,td{padding:13px 14px;border-bottom:1px solid #eef1ef}td small{display:block;color:var(--muted);font-size:12px}td button{border:0;color:var(--green);background:none;padding:0 8px}.badge{font-size:12px;display:inline-block;padding:2px 8px;border-radius:4px;background:#edf5ef;color:#26714b}.badge.warn{background:#fcf4e6;color:#926821}.badge.neutral{background:#f0f2f4;color:#5d6c73}.status-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:6px}.empty{padding:32px;text-align:center;color:var(--muted)}.events{display:grid;gap:15px}.event{display:flex;gap:12px;align-items:start}.event .stamp{color:var(--muted);font-size:12px;white-space:nowrap}.event .point{height:8px;width:8px;background:#66a889;border-radius:50%;margin-top:7px;flex-shrink:0}.event p{margin:0;font-size:14px}.event small{color:var(--muted);font-size:12px}.footer{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;padding:2px 0 0}.tabline{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:20px}.tabline button{border:0;border-radius:0;background:none;color:var(--muted)}.tabline button.on{border-bottom:2px solid var(--green);color:var(--green)}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.field{display:flex;flex-direction:column;gap:6px;color:#4a5a53}.field input,.field select{padding:10px 12px;background:#fff;border:1px solid #dbe3df;border-radius:6px;min-height:44px;width:100%;color:var(--ink)}.notice{background:#f5f8f6;padding:13px 16px;border-radius:6px;color:#5f7067;font-size:14px;margin:16px 0}.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin:20px 0}.flow-step{background:#f5f7f6;border:1px solid var(--line);padding:14px 10px;border-radius:7px;color:var(--muted)}.flow-step.active{border-color:#80b99a;background:var(--soft);color:var(--green)}.flow-step b{display:block;font-size:18px;margin-bottom:5px}.phone{width:315px;border:7px solid #24352d;border-radius:39px;margin:10px auto;background:#fff;padding:14px;box-shadow:0 15px 40px #233e3610}.phone-top{display:flex;justify-content:space-between;font-size:12px;padding:0 7px 15px;font-weight:650}.phone h3{margin:0;padding:8px 0;font-size:22px}.feed-art{height:90px;background:linear-gradient(140deg,#dce9e1,#b8d1bc);border-radius:6px;margin-top:12px;position:relative;overflow:hidden}.feed-art:before{content:"";position:absolute;width:160px;height:160px;border:26px solid #ffffff60;border-radius:50%;left:80px;top:14px}.ad-art{background:#e7f0e4;border-radius:7px;padding:24px 16px;text-align:center;color:#28523c;position:relative;margin:10px 0}.ad-art h3{font-size:24px}.ad-art .product{font-size:48px;line-height:1.5;letter-spacing:-12px;color:#4b7959}.phone p{font-size:14px}.phone .ad-art p{margin:0}.phone button{width:100%}.phone .phone-nav{display:flex;justify-content:space-around;color:#607268;font-size:12px;border-top:1px solid var(--line);padding-top:14px;margin-top:20px}.phone.splash .ad-art{padding-top:90px;padding-bottom:90px}.phone.banner .ad-art{padding:12px}.phone.banner .product{display:none}.phone.video .ad-art{padding-top:65px;padding-bottom:65px;background:#dbe8e0}.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#204d3b;color:#fff;padding:12px 24px;border-radius:8px;box-shadow:0 6px 25px #0002;z-index:50;max-width:90vw}.progress{height:5px;background:#e8eeeb;border-radius:4px;overflow:hidden;margin-top:10px}.progress i{display:block;height:100%;background:var(--green)}dialog{border:1px solid var(--line);border-radius:13px;max-width:620px;width:calc(100% - 36px);padding:28px;color:var(--ink)}dialog::backdrop{background:#20392c66}dialog h2{margin-top:0;font-size:21px}.dialog-foot{display:flex;justify-content:flex-end;gap:10px;margin-top:23px}.download{font-size:12px;text-decoration:none;min-height:44px;display:flex;align-items:center;gap:6px}.search{display:flex;align-items:center;gap:7px;border:1px solid var(--line);padding:0 12px;border-radius:6px}.search input{border:0;min-height:40px;width:160px;background:none}.risk-row{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:16px 0;gap:20px}.risk-row p{margin:3px 0;color:var(--muted)}
+.consumer-grid{grid-template-columns:minmax(330px,1fr) minmax(0,1.2fr)}.seg button{min-height:44px}
+@media(min-width:1600px){main{padding:30px 42px}.chart{height:240px}.stat{padding:24px}}
+@media(max-width:1100px){header{gap:10px;padding:0 18px}.brand{width:180px}.roles{gap:0}.roles button{min-width:100px}.header-right .account{display:none}.shell{grid-template-columns:185px minmax(0,1fr)}main{padding:22px}.grid{grid-template-columns:minmax(0,1fr)}.quick-grid{grid-template-columns:repeat(6,1fr)}.stats{gap:10px}.stat{padding:14px}.stat .num{font-size:25px}}
+@media(max-width:800px){header{height:auto;flex-wrap:wrap;padding:12px 16px 0;gap:6px}.brand{width:auto}.header-right{font-size:12px}.header-right .pill{display:none}.roles{order:3;width:100%;justify-content:space-around;height:53px}.roles button{min-width:0;font-size:14px;padding:6px}.shell{display:block}aside{padding:10px;flex-direction:row;overflow-x:auto;border-bottom:1px solid var(--line);gap:5px}aside button{white-space:nowrap;flex-shrink:0}aside .label,aside .bottom,aside .arrow{display:none}main{padding:20px 15px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.title-row{align-items:flex-start}.title-row h1{font-size:23px}.actions{justify-content:flex-end}.guide{padding:14px;flex-wrap:wrap}.guide button{margin-left:55px}.guide .steps{display:none}.quick-grid{grid-template-columns:repeat(3,1fr)}.flow{grid-template-columns:repeat(3,1fr)}.formgrid{grid-template-columns:1fr}.footer{gap:10px;flex-wrap:wrap}.card{padding:16px}.crumb{margin-bottom:12px}.search input{width:110px}.header-right{gap:6px}}
+@media(max-width:1100px){.consumer-grid,.grid[style]{grid-template-columns:minmax(0,1fr)!important}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.thumb{width:42px;height:42px;border-radius:6px;object-fit:cover;border:1px solid var(--line);background:#eef3ef;display:block}
+.thumb-lg{width:100%;border-radius:8px;border:1px solid var(--line);background:#eef3ef;display:block}
+.ad-art.has-img{height:186px;padding:0;overflow:hidden;position:relative;cursor:pointer}
+.ad-art.has-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ad-art .cap{position:absolute;left:0;right:0;bottom:0;padding:12px 14px;background:linear-gradient(to top,rgba(0,0,0,.66),rgba(0,0,0,0));color:#fff;text-align:left}
+.ad-art .cap b{display:block;font-size:16px;line-height:1.4}
+.ad-art .cap span{font-size:12px;opacity:.85}
+.upload-zone{display:flex;align-items:center;gap:14px;border:1px dashed #cddad3;border-radius:8px;padding:12px;background:#fbfcfb}
+.upload-zone input[type=file]{font-size:12px;max-width:200px}
+.upload-prev{width:84px;height:84px;border-radius:7px;object-fit:cover;border:1px solid var(--line);background:#eef3ef}
+.review-panel{border:1px solid var(--line);border-radius:9px;background:#fff;padding:20px;margin-bottom:20px}
+.review-grid{display:grid;grid-template-columns:minmax(200px,290px) minmax(0,1fr);gap:22px}
+.timeline{margin-top:2px}
+.tl{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);align-items:flex-start}
+.tl:last-child{border-bottom:0}
+.tl i{width:8px;height:8px;border-radius:50%;background:#66a889;margin-top:8px;flex-shrink:0}
+.tl .tx{flex:1;font-size:13px}
+.tl .tm{color:var(--muted);font-size:12px;white-space:nowrap}
+.phone{position:relative}
+.ov-splash{position:absolute;left:14px;right:14px;top:40px;bottom:14px;border-radius:12px;overflow:hidden;background:#0e1a14;color:#fff;display:flex;flex-direction:column;justify-content:space-between;z-index:9}
+.ov-splash img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ov-splash .bar{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:12px}
+.ov-splash .skip{min-height:0;padding:5px 12px;border-radius:20px;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:12px}
+.ov-splash .body{position:relative;z-index:2;padding:16px;background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,0))}
+.ov-splash .body b{display:block;font-size:21px;line-height:1.35;margin-bottom:4px}
+.ov-splash .body p{margin:0;font-size:13px;opacity:.9}
+.ov-lp{position:absolute;left:14px;right:14px;top:40px;bottom:14px;border-radius:12px;overflow:auto;background:#fff;z-index:10}
+.ov-lp>img{width:100%;height:190px;object-fit:cover;display:block}
+.ov-lp .pad{padding:16px}
+.ov-lp h3{margin:8px 0 2px;font-size:19px}
+.ov-lp .price{color:#c2410c;font-size:22px;font-weight:700;margin:8px 0}
+.ov-lp .btns{display:grid;gap:8px;margin-top:12px}
+.spinner{position:absolute;left:14px;right:14px;top:40px;bottom:14px;border-radius:12px;background:#f3f6f4;display:grid;place-items:center;z-index:11}
+.spinner i{width:26px;height:26px;border:2px solid #d5e3da;border-top-color:var(--green);border-radius:50%;animation:spin .8s linear infinite;display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:800px){.review-grid{grid-template-columns:1fr}}
+.ov-splash{background:linear-gradient(155deg,#123024,#1f4a35 55%,#2c6647)}
+.ov-splash .bar{gap:10px}
+.ov-splash .bar .pill{flex:0 0 auto;white-space:nowrap;font-size:12px;padding:4px 9px}
+.ov-splash .skip{flex:0 0 auto;white-space:nowrap;letter-spacing:.5px}
+.ov-splash .body .btn-detail{background:#fff;color:#123024;border:0}
+.phone{display:flex;flex-direction:column;min-height:600px}
+.phone>*{flex-shrink:0}
+.phone .phone-nav{margin-top:auto}
+.ov-lp>img{height:180px}
+.ov-lp .pad{padding:14px 16px 18px}
+.ov-lp h3{font-size:18px;margin:6px 0 2px}
+.ov-lp .price{font-size:21px;margin:6px 0}
+.consumer-stage{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#f5f7f8}
+.consumer-stage .phone{margin:0 auto;flex:0 0 auto}
+body{background:#f5f7f8}
+</style>
+</head>
+<body>
+<header style="display:none">
+ <div class="brand"><span class="logo">y</span><div><strong>云合生</strong><small>YUNHESHENG</small></div></div>
+ <nav class="roles" role="tablist" aria-label="四端角色切换" id="roles"></nav>
+ 
+</header>
+<main id="main" class="consumer-stage"></main>
+<dialog id="modal" aria-labelledby="modal-title"><h2 id="modal-title"></h2><form id="form"><div id="modal-content"></div><div class="dialog-foot"><button type="button" onclick="document.getElementById('modal').close()">取消</button><button class="primary" type="submit">确认保存</button></div></form></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<script>
+'use strict';
+const KEY='yunhesheng_ad_demo_v7';
+const svgImg=s=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
+const IMG_MAIN=svgImg("<svg xmlns='http://www.w3.org/2000/svg' width='750' height='420'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#fde6c6'/><stop offset='1' stop-color='#e39a43'/></linearGradient></defs><rect width='750' height='420' fill='url(#g)'/><circle cx='620' cy='80' r='140' fill='#fff' opacity='.16'/><circle cx='100' cy='380' r='110' fill='#fff' opacity='.12'/><text x='52' y='172' font-family='sans-serif' font-size='66' font-weight='700' fill='#6b3b12'>春日焕新</text><text x='54' y='228' font-family='sans-serif' font-size='27' fill='#8a5524'>品质生活 · 全场限时特惠</text><rect x='54' y='274' width='190' height='56' rx='28' fill='#fff' opacity='.92'/><text x='149' y='311' text-anchor='middle' font-family='sans-serif' font-size='23' font-weight='700' fill='#a55c17'>立即选购</text></svg>");
+const IMG_GOODS=svgImg("<svg xmlns='http://www.w3.org/2000/svg' width='750' height='420'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#dff1e4'/><stop offset='1' stop-color='#7fb99a'/></linearGradient></defs><rect width='750' height='420' fill='url(#g)'/><circle cx='650' cy='350' r='150' fill='#fff' opacity='.15'/><text x='52' y='180' font-family='sans-serif' font-size='64' font-weight='700' fill='#154c33'>好物种草</text><text x='54' y='236' font-family='sans-serif' font-size='27' fill='#27704f'>发现生活之美 · 精选源头好物</text><rect x='54' y='280' width='190' height='56' rx='28' fill='#fff' opacity='.92'/><text x='149' y='317' text-anchor='middle' font-family='sans-serif' font-size='23' font-weight='700' fill='#1d714c'>去看看</text></svg>");
+const IMG_SALE=svgImg("<svg xmlns='http://www.w3.org/2000/svg' width='750' height='420'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#ffd8ce'/><stop offset='1' stop-color='#e8725c'/></linearGradient></defs><rect width='750' height='420' fill='url(#g)'/><circle cx='630' cy='100' r='130' fill='#fff' opacity='.16'/><text x='52' y='176' font-family='sans-serif' font-size='66' font-weight='700' fill='#7f2c1c'>限时特惠</text><text x='54' y='232' font-family='sans-serif' font-size='28' fill='#a33d29'>全场 5 折起 · 先到先得</text><rect x='54' y='278' width='190' height='56' rx='28' fill='#fff' opacity='.92'/><text x='149' y='315' text-anchor='middle' font-family='sans-serif' font-size='23' font-weight='700' fill='#b23f28'>抢购</text></svg>");
+const IMG_GAME=svgImg("<svg xmlns='http://www.w3.org/2000/svg' width='750' height='420'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#dcd6fb'/><stop offset='1' stop-color='#7f74d6'/></linearGradient></defs><rect width='750' height='420' fill='url(#g)'/><circle cx='640' cy='90' r='140' fill='#fff' opacity='.15'/><text x='52' y='176' font-family='sans-serif' font-size='66' font-weight='700' fill='#33276e'>游戏福利</text><text x='54' y='232' font-family='sans-serif' font-size='27' fill='#4d3f92'>登录领 VIP · 限量礼包</text><rect x='54' y='278' width='190' height='56' rx='28' fill='#fff' opacity='.92'/><text x='149' y='315' text-anchor='middle' font-family='sans-serif' font-size='23' font-weight='700' fill='#463794'>领取</text></svg>");
+const IMG_PUB=svgImg("<svg xmlns='http://www.w3.org/2000/svg' width='750' height='420'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#123024'/><stop offset='1' stop-color='#2c6647'/></linearGradient></defs><rect width='750' height='420' fill='url(#g)'/><circle cx='620' cy='100' r='150' fill='#fff' opacity='.08'/><text x='52' y='190' font-family='sans-serif' font-size='60' font-weight='700' fill='#ffffff'>让绿色</text><text x='52' y='262' font-family='sans-serif' font-size='60' font-weight='700' fill='#ffffff'>成为生活的日常</text><text x='54' y='320' font-family='sans-serif' font-size='24' fill='#bfe3cf'>公益广告 · 云合生</text></svg>");
+const IMG_SPLASH=svgImg("<svg xmlns='http://www.w3.org/2000/svg' width='720' height='1280'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#fde6c6'/><stop offset='1' stop-color='#e39a43'/></linearGradient></defs><rect width='720' height='1280' fill='url(#g)'/><circle cx='360' cy='260' r='190' fill='#fff' opacity='.18'/><text x='360' y='600' text-anchor='middle' font-family='sans-serif' font-size='84' font-weight='700' fill='#6b3b12'>春日焕新</text><text x='360' y='690' text-anchor='middle' font-family='sans-serif' font-size='28' fill='#8a5524'>品质生活 · 全场限时特惠</text><rect x='245' y='760' width='230' height='76' rx='38' fill='#fff' opacity='.92'/><text x='360' y='811' text-anchor='middle' font-family='sans-serif' font-size='30' font-weight='700' fill='#a55c17'>立即选购</text></svg>");
+const IMG_SPLASH_PUB=svgImg("<svg xmlns='http://www.w3.org/2000/svg' width='720' height='1280'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#123024'/><stop offset='1' stop-color='#2c6647'/></linearGradient></defs><rect width='720' height='1280' fill='url(#g)'/><circle cx='360' cy='280' r='190' fill='#fff' opacity='.08'/><text x='360' y='610' text-anchor='middle' font-family='sans-serif' font-size='72' font-weight='700' fill='#ffffff'>让绿色</text><text x='360' y='710' text-anchor='middle' font-family='sans-serif' font-size='72' font-weight='700' fill='#ffffff'>成为生活的日常</text><text x='360' y='790' text-anchor='middle' font-family='sans-serif' font-size='30' fill='#bfe3cf'>公益广告 · 云合生</text></svg>");
+function imgFor(cr){
+ if(!cr)return IMG_MAIN;
+ if(cr.pub)return IMG_SPLASH_PUB;
+ if(cr.image)return cr.image;
+ if(/开屏|主视觉/.test((cr.name||'')+' '+(cr.material||'')))return IMG_SPLASH;
+ const n=(cr.name||'')+' '+(cr.material||'');
+ if(/游戏|福利|激励/.test(n))return IMG_GAME;
+ if(/Banner|限时|活动/.test(n))return IMG_SALE;
+ if(/种草|好物|信息流/.test(n))return IMG_GOODS;
+ return IMG_MAIN;
+}
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'¥'+Number(n).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:4});
+const paths={grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',chart:'M4 20V10m6 10V4m6 16v-7m5 7H2',wallet:'M3 6h18v14H3z M3 6l14-4v4 M16 11h5v5h-5z',users:'M16 21v-3a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v3 M9 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M17 3a4 4 0 0 1 0 8 M22 21v-3a4 4 0 0 0-3-4',file:'M5 2h10l4 4v16H5z M14 2v6h5 M8 12h8 M8 16h6',target:'M21 12a9 9 0 1 1-9-9 M17 3h4v4 M12 12l9-9 M16 12a4 4 0 1 1-4-4',shield:'M12 2l9 4v6c0 6-9 10-9 10S3 18 3 12V6z M8 12l3 3 5-6',phone:'M7 2h10v20H7z M10 18h4',settings:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M5 19l2-2 M17 7l2-2',play:'M8 4l13 8L8 20z',plus:'M12 4v16 M4 12h16',refresh:'M20 7A9 9 0 1 0 21 15 M20 2v6h-6',bolt:'M13 2L4 14h7l-1 8 10-13h-7z',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12 M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',click:'M5 3l15 10-7 1-3 7z'};
+function icon(n){return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="'+(paths[n]||paths.grid)+'"/></svg>'}
+const roles=['广告主端','媒体端','管理后台','C端用户'];
+const menus=[
+ [['数据总览','grid'],['账户中心','wallet'],['投放管理','file'],['定向与出价','target'],['订单合约','file'],['数据看板','chart']],
+ [['收益总览','grid'],['流量接入','bolt'],['广告位管理','grid'],['合约确认','file'],['收益优化','chart'],['结算中心','wallet'],['流量治理','shield']],
+ [['平台总览','grid'],['广告主管理','users'],['媒体管理','users'],['素材审核','file'],['广告位管理','grid'],['竞价管理','target'],['订单合约','file'],['财务管理','wallet'],['数据报表','chart'],['风控合规','shield'],['系统设置','settings']],
+ [['触点体验','phone'],['行为数据','chart']]
+];
+function defaults(){return {role:3,page:0,balance:0,company:'云合生品牌旗舰店',account:'未认证',qual:'未提交',frozen:false,credit:'A',plans:[],units:[],creatives:[],sdk:false,mediaStatus:'未提交',slots:[],requests:[],finance:[],bills:[],events:[],contracts:[],floor:5,share:70,traffic:80,adx:true,fallback:true,quality:'A',blocked:false,privacy:true,antifraud:true,compliance:true,permission:'运营管理员',request:null,step:0,touch:'信息流',period:7,metric:'消费',target:{region:'不限',interest:'不限',device:'不限',network:'不限',dmp:'不限',start:0,end:24},date:new Date().toLocaleDateString('zh-CN')}}
+let ST;try{ST=Object.assign(defaults(),JSON.parse(localStorage.getItem(KEY)||'null')||{})}catch(e){ST=defaults()}
+ST.role=3;if(ST.mediaStatus!=='已通过')ST.sdk=false;
+let storageOK=true,formAction=null,lastFocus=null,toastTimer,query='',pendingImage=null;
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){storageOK=false}}
+function emit(text,kind='跨端联动'){ST.events.unshift({at:Date.now(),text,kind});ST.events=ST.events.slice(0,100);persist()}
+function notice(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3600)}
+function finish(t){emit(t);render();notice(t)}
+function go(r,page=0){const prev=ST.role;ST.page=page;query='';persist();render();window.scrollTo(0,0);if(3===3&&prev!==3){stage='idle';splashLeft=5;autoBoot();}}
+function badge(t){return '<span class="badge '+(/待|未|机审|草稿/.test(t)?'warn':/拒|暂停|冻结|示例/.test(t)?'neutral':'')+'"><i class="status-dot"></i>'+esc(t)+'</span>'}
+function btn(t,js,primary=false,disabled=false){return '<button '+(primary?'class="primary" ':'')+'onclick="'+js+'" '+(disabled?'disabled':'')+'>'+t+'</button>'}
+function card(title,code,body,extra=''){return '<section class="card"><div class="card-head"><h2>'+title+'</h2>'+extra+'</div>'+body+'</section>'}
+function table(head,rows){return '<div class="table-wrap"><table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+ (rows.length?rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join(''):'<tr><td colspan="'+head.length+'"><div class="empty">暂无数据</div></td></tr>')+'</tbody></table></div>'}
+function stat(t,n,foot,ico='chart'){return '<div class="stat"><div class="stat-top">'+t+icon(ico)+'</div><div class="num">'+n+'</div><div class="foot">'+foot+'</div></div>'}
+function totals(){const rs=ST.requests,im=rs.filter(r=>r.impression).length,cl=rs.filter(r=>r.clicked).length,cv=rs.filter(r=>r.converted).length,spent=ST.finance.filter(f=>f.type==='消费').reduce((s,f)=>s+f.amount,0),rev=ST.finance.filter(f=>f.type==='消费').reduce((s,f)=>s+f.media,0);return {im,cl,cv,spent,rev,fill:rs.length?rs.filter(r=>r.winner).length/rs.length*100:0,ctr:im?cl/im*100:0}}
+function eventHTML(n=5){return '<div class="events">'+(ST.events.length?ST.events.slice(0,n).map(e=>'<div class="event"><span class="point"></span><div style="flex:1"><p>'+esc(e.text)+'</p><small>'+esc(e.kind)+'</small></div><span class="stamp">'+new Date(e.at).toLocaleTimeString('zh-CN',{hour12:false})+'</span></div>').join(''):'<div class="event"><span class="point"></span><div><p>暂无操作记录</p><small>操作发生后会在这里按时间倒序展示</small></div></div>')+'</div>'}
+function chartHTML(){const today=new Date(),days=Array.from({length:ST.period},(_,i)=>new Date(today.getFullYear(),today.getMonth(),today.getDate()-ST.period+i+1)),vals=days.map(d=>ST.metric==='消费'?ST.finance.filter(f=>f.type==='消费'&&new Date(f.at).toDateString()===d.toDateString()).reduce((s,f)=>s+f.amount,0):ST.requests.filter(r=>r.impression&&new Date(r.at).toDateString()===d.toDateString()).length),max=Math.max(...vals,1),pts=vals.map((v,i)=>(45+i*530/(days.length-1))+','+(155-v/max*130)).join(' ');return '<div class="legend"><span><i class="dot"></i>'+ST.metric+(ST.metric==='消费'?'（元）':'（次）')+'</span><span>按实际发生日期汇总</span></div><svg class="chart" viewBox="0 0 600 200" role="img" aria-label="'+ST.period+'天'+ST.metric+'趋势，总计'+vals.reduce((a,b)=>a+b,0).toFixed(4)+'"><defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#50a47b" stop-opacity=".18"/><stop offset="1" stop-color="#50a47b" stop-opacity="0"/></linearGradient></defs>'+[0,1,2,3].map(i=>'<line x1="45" y1="'+(25+i*43.3)+'" x2="580" y2="'+(25+i*43.3)+'"/><text x="0" y="'+(30+i*43.3)+'">'+(max*(1-i/3)).toFixed(2)+'</text>').join('')+'<polygon points="45,155 '+pts+' 575,155" fill="url(#area)"/><polyline points="'+pts+'" fill="none" stroke="#278c67" stroke-width="2.5"/>'+days.map((d,i)=>i%Math.ceil(days.length/7)===0?'<text x="'+(45+i*530/(days.length-1))+'" y="187" text-anchor="middle">'+(d.getMonth()+1)+'/'+d.getDate()+'</text>':'').join('')+'</svg>'}
+function planTable(){const samples=[['春日焕新 · 品牌推广','CP-DEMO-001','品牌曝光','CPM'],['新品上市 · 精准获客','CP-DEMO-002','转化增长','oCPX'],['品牌专区 · 日常投放','CP-DEMO-003','点击引流','CPC']];let rows=ST.plans.filter(p=>p.name.includes(query)).map(p=>[esc(p.name)+'<small>'+p.id+'</small>',esc(p.touch||'未指定'),badge(p.active?'投放中':'已暂停'),money(p.budget),p.start+'–'+p.end+' 时',esc(p.goal),btn(p.active?'暂停':'启用',"togglePlan('"+p.id+"')")+btn('编辑',"openForm('plan','"+p.id+"')")+btn('删除',"delPlan('"+p.id+"')")]);if(!ST.plans.length&&!query)rows=samples.map(s=>[s[0]+'<small>'+s[1]+' · 草稿</small>','未指定',badge('草稿'),'—','全天',s[2],btn('创建计划',"openForm('plan')")]);return table(['计划名称 / ID','投放广告位','状态','日预算','投放时段','投放目标','操作'],rows)}
+function dashboard(){const t=totals(),media=ST.role===1,platform=ST.role===2;const quick=platform?[['新建计划','file',"openForm('plan')"],['竞价记录','bolt','go(2,5)'],['素材审核','file','go(2,3)'],['订单合约','file','go(2,6)'],['数据报表','chart','go(2,8)'],['系统设置','settings','go(2,10)']]:media?[['接入 SDK','bolt',"connectSDK()"],['注册广告位','grid',"openForm('slot')"],['补齐四端广告位','grid','seedSlots()'],['合约确认','file','go(1,3)'],['收益优化','chart','go(1,4)'],['结算中心','wallet','go(1,5)']]:[['新建计划','file',"openForm('plan')"],['创建广告单元','target',"openForm('unit')"],['上传创意','plus',"openForm('creative')"],['生成演示数据','plus','seedCreatives()'],['我的订单合约','file','go(0,4)'],['数据看板','chart','go(0,5)']];const kpis=media?[stat('累计预估收益',money(t.rev),'按实际消费分账','wallet'),stat('广告曝光量',t.im.toLocaleString(),'有效曝光事件','eye'),stat('广告填充率',t.fill.toFixed(1)+'%','竞价成功 / 总请求','target'),stat('实际 eCPM',money(t.im?t.rev/t.im*1000:0),'媒体收益 / 曝光 × 1000','chart')]:[stat(platform?'平台广告消费':'累计广告消费',money(t.spent),'已发生的有效计费','wallet'),stat('广告曝光量',t.im.toLocaleString(),'有效曝光','eye'),stat('广告点击量',t.cl.toLocaleString(),'有效点击','click'),stat('点击率 CTR',t.ctr.toFixed(2)+'%','点击量 / 曝光量','target')];return '<div class="stats">'+kpis.join('')+'</div><div class="grid">'+card('投放数据趋势','FR-A09 / FR-P08',chartHTML(),'<div class="seg" role="tablist">'+['消费','曝光'].map(m=>'<button role="tab" aria-selected="'+(ST.metric===m)+'" class="'+(ST.metric===m?'on':'')+'" onclick="ST.metric=\''+m+'\';persist();render()">'+m+'</button>').join('')+'</div>')+card('快捷操作','按当前端的业务流程操作','<div class="quick-grid">'+quick.map(q=>'<button class="quick" onclick="'+q[2]+'"><i class="tile">'+icon(q[1])+'</i><span>'+q[0]+'</span></button>').join('')+'</div>')+'</div>'+card(media?'媒体广告位概览':platform?'平台业务概览':'广告计划概览',media?'FR-M04':'FR-A04',media?slotsTable():planTable(),btn('查看全部 →',media?'go(1,2)':'go(0,2)'))+card('实时事件流','刚刚发生了什么',eventHTML(4),'<span class="pill">● 实时</span>')}
+function accountPage(){return '<div class="grid">'+card('企业注册认证','FR-A01', '<p class="sub">提交企业主体，完成开户审核后开启广告投放。</p><div class="notice"><b>'+esc(ST.company)+'</b><br>账户状态：'+badge(ST.frozen?'已冻结':ST.account)+'</div>'+btn('提交企业认证',"openForm('account')",true,ST.account!=='未认证')+' '+btn('查看平台审核','go(2,1)'))+card('账户余额','FR-A02','<div style="font-size:34px;font-weight:650;margin:15px 0">'+money(ST.balance)+'</div><p class="sub">资金可随时充值，用于投放扣费。</p><br>'+btn('账户充值',"openForm('charge')",true))+'</div>'+card('企业资质','FR-A03','<div class="row"><span>营业执照与行业许可</span>'+badge(ST.qual)+btn('上传资质',"uploadQual()",true,ST.qual==='待审核'||ST.qual==='已通过')+'</div><div class="notice">已上传：营业执照.pdf、行业经营许可证.pdf</div>')+card('充值记录','FR-A02',financeTable('充值'))}
+function lpPath(u){try{const x=new URL(u);return x.host+x.pathname}catch(e){return u}}
+function toggleReview(id){ST.reviewId=ST.reviewId===id?null:id;render()}
+function creativeTable(){return table(['创意名称 / 所属单元','素材','落地页','审核状态','操作'],ST.creatives.map(c=>[esc(c.name)+'<small>'+esc(ST.units.find(u=>u.id===c.unit)?.name||'')+'</small>',c.image?'<img class="thumb" src="'+c.image+'" alt="">':'<span class="sub">未上传</span>','<span class="sub">'+esc(lpPath(c.url))+'</span>',badge(c.status),btn('编辑',"openForm('creative','"+c.id+"')")+btn(ST.reviewId===c.id?'收起':'审核详情',"toggleReview('"+c.id+"')")+btn('删除',"delCreative('"+c.id+"')")]))}
+function reviewPanel(id){const c=ST.creatives.find(x=>x.id===id);if(!c)return '';const log=c.review||[];
+return '<div class="review-panel"><div class="card-head"><h2>创意审核详情</h2><button onclick="toggleReview(\''+id+'\')">关闭</button></div><div class="review-grid"><div>'+(c.image?'<img class="thumb-lg" src="'+c.image+'" alt="">':'<div class="notice">该创意未上传图片素材</div>')+'</div><div><p class="sub">创意文案</p><p style="margin:4px 0 14px;font-size:17px;font-weight:600">'+esc(c.name)+'</p><p class="sub">落地页</p><p style="margin:4px 0 14px">'+esc(c.url)+'</p><p class="sub">当前状态</p><div style="margin:6px 0 16px">'+badge(c.status)+'</div><p class="sub">审核进度</p><div class="timeline">'+(log.length?log.map(l=>'<div class="tl"><i></i><div class="tx"><b>'+esc(l.step)+'</b> · '+esc(l.by)+'<br><span class="sub">'+esc(l.result)+(l.note?'（'+esc(l.note)+'）':'')+'</span></div><span class="tm">'+new Date(l.at).toLocaleString('zh-CN')+'</span></div>').join(''):'<div class="tl"><i></i><div class="tx">暂无审核记录</div></div>')+'</div></div></div></div>'}
+function delivery(){return card('广告计划','FR-A04',planTable(),btn('+ 新建广告计划',"openForm('plan')",true))+card('广告单元','FR-A05-04',table(['单元 / 所属计划','计费方式','出价','定向地域','日限额','操作'],ST.units.map(u=>[esc(u.name)+'<small>'+esc(ST.plans.find(p=>p.id===u.plan)?.name||'')+'</small>',u.mode,money(u.bid),esc(u.target.region),money(u.cap),btn('编辑策略',"openForm('unit','"+u.id+"')")+btn('删除',"delUnit('"+u.id+"')")])) ,btn('+ 创建单元',"openForm('unit')"))+card('广告创意','',creativeTable(),btn('+ 上传创意',"openForm('creative')")+btn('生成四端演示创意','seedCreatives()',true))+(ST.reviewId?reviewPanel(ST.reviewId):'')}
+function targetPage(){return card('定向体系','FR-A07','<p class="sub">各维度按 AND 关系匹配；选择一个单元后保存。当前请求条件：北京 / 科技 / iOS / Wi-Fi / 新客。</p><div class="notice">当前默认定向：'+Object.entries(ST.target).map(([k,v])=>esc(v)).join(' · ')+'</div>'+btn('编辑默认定向',"openForm('target')",true))+card('出价策略与日限额','FR-A08',table(['方式','统一比价 eCPM','计费触发'],[['CPM','出价（元 / 千次）','曝光时扣 出价 ÷ 1000'],['CPC','出价 × pCTR × 1000','点击时扣单次点击价'],['oCPX','目标转化价 × pCTR × pCVR × 1000','转化时扣目标转化价']])+'<div class="notice">预估 pCTR 2%、pCVR 10%；预算、余额与日限额在竞价和计费时再次校验。</div>'+btn('编辑单元出价','go(0,2)'))}
+function reports(){let t=totals();return '<div class="stats">'+stat('累计转化',t.cv,'转化事件')+stat('转化率 CVR',(t.cl?t.cv/t.cl*100:0).toFixed(2)+'%','转化 / 点击')+stat('ROI',(t.spent?t.cv*199/t.spent:0).toFixed(2),'转化价值 ¥199')+stat('媒体累计分成',money(t.rev),'按比例分账')+'</div>'+card('多维效果报表','FR-P08 / FR-A09~10',table(['广告触点','请求','曝光','点击','转化','消耗'],['开屏','信息流','Banner','激励视频'].map(x=>{let r=ST.requests.filter(r=>r.touch===x);return [x,r.length,r.filter(r=>r.impression).length,r.filter(r=>r.clicked).length,r.filter(r=>r.converted).length,money(ST.finance.filter(f=>r.some(q=>q.id===f.request)&&f.type==='消费').reduce((a,b)=>a+b.amount,0))]})))+card('投放诊断','FR-A11','<div class="notice">'+(t.im?'已产生 '+t.im+' 次曝光，点击率 '+t.ctr.toFixed(2)+'%，可结合单元出价与定向匹配度继续优化。':'暂无曝光数据，创意通过审核后即可产生曝光。')+'</div>'+btn('查看投放数据','go(0,4)'))}
+function slotsTable(){return table(['广告位 / 媒体','尺寸规格','底价 eCPM','模式','审核状态','操作'],ST.slots.map(s=>[esc(s.name)+'<small>星耀传媒 · '+s.id+'</small>',esc(s.size),money(s.floor),s.mode,badge(s.status),btn('编辑',"openForm('slot','"+s.id+"')")]))}
+function accessPage(){return card('SDK 接入','FR-M01','<div class="row">'+badge(sdkLabel())+'<span>应用：星耀资讯 · APP-YHS-1001</span>'+btn('接入 SDK','connectSDK()',true,ST.mediaStatus==='待审核'||ST.mediaStatus==='已通过')+'</div><div class="notice">接入状态与 App Key：'+(ST.mediaStatus==='已通过'?'yhs_demo_app_1001':'等待平台审核')+'</div>')+card('广告位注册','FR-M02 / FR-M04',slotsTable(),btn('+ 注册广告位',"openForm('slot')")+btn('一键补齐四个标准广告位','seedSlots()',true))+card('流量测试','FR-M03','<p class="sub">测试 SDK 与广告位状态，并提交媒体准入。</p><br>'+btn('提交媒体准入','submitMedia()',true)+' '+btn('运行流量测试','testTraffic()'))}
+function optimization(){let t=totals();return '<div class="stats">'+stat('实际 eCPM',money(t.im?t.rev/t.im*1000:0),'按媒体分账收入计算')+stat('竞价填充率',t.fill.toFixed(1)+'%','赢家请求 / 全部请求')+stat('兜底次数',ST.requests.filter(r=>!r.winner).length,'免费公益广告')+stat('有效请求数',ST.requests.length,'持久化请求历史')+'</div>'+card('收益优化配置','FR-M05','<div class="risk-row"><div><b>兜底广告</b><p>竞价无赢家时展示自有公益广告，不扣费、不产生收益。</p></div><button aria-pressed="'+ST.fallback+'" onclick="ST.fallback=!ST.fallback;finish(\'兜底广告配置已更新\')">'+(ST.fallback?'已开启 · 关闭':'已关闭 · 开启')+'</button></div>'+btn('调整底价与竞价模式','go(1,2)'))}
+function financeTable(type){return table(['时间 / 流水号','类型','金额','媒体分成','平台留存','状态'],ST.finance.filter(f=>!type||f.type===type).map(f=>[new Date(f.at).toLocaleString('zh-CN')+'<small>'+f.id+'</small>',f.type,money(f.amount),money(f.media||0),money(f.type==='消费'?f.amount-f.media:0),badge('已记账')]))}
+function settlement(){let t=totals(),settled=ST.bills.reduce((s,b)=>s+b.amount,0);return '<div class="stats">'+stat('累计媒体收益',money(t.rev),'已逐笔计算')+stat('未出账收益',money(Math.max(0,t.rev-settled)),'可生成结算单')+stat('媒体分成比例',ST.share+'%','新计费使用新比例')+stat('已出账金额',money(settled),'结算单合计')+'</div>'+card('结算单','FR-M06',table(['结算单号','生成时间','消费流水数','结算金额','状态','操作'],ST.bills.map(b=>[b.id,new Date(b.at).toLocaleString('zh-CN'),b.count,money(b.amount),badge(b.paid?'已结算':'待对账'),btn(b.paid?'查看财务':'对账并结算',b.paid?'go(2,7)':"settleBill('"+b.id+"')")])),'<div class="row">'+btn('分成设置',"openForm('share')")+btn('生成结算单','makeBill()',true)+'</div>')}
+function reviewAccounts(){return card('广告主审核','FR-P01',table(['企业主体','账户状态','资质状态','信用评级','操作'],ST.account==='未认证'?[]:[[esc(ST.company),badge(ST.frozen?'已冻结':ST.account),badge(ST.qual),esc(ST.credit),btn('账户通过',"approveAccount()",true,ST.account==='已认证')+btn('资质通过',"approveQual()",false,ST.qual!=='待审核')+btn(ST.frozen?'解冻':'冻结',"ST.frozen=!ST.frozen;finish('账户冻结状态已更新')")+btn('评级',"openForm('credit')")]]))}
+function reviewMedia(){return card('媒体准入与质量核查','FR-P02',table(['媒体','准入状态','SDK','质量分级','操作'],[['星耀传媒',badge(ST.mediaStatus),sdkLabel(),(ST.mediaStatus==='已通过'?ST.quality:'—'),btn('核查并通过','approveMedia()',true,ST.mediaStatus!=='待审核')+btn('质量配置',"openForm('govern')")]]))+card('广告位审核','FR-P02 / FR-P04',table(['名称','尺寸','状态','操作'],ST.slots.map(s=>[esc(s.name),esc(s.size),badge(s.status),btn('审核通过',"approveSlot('"+s.id+"')",true,s.status==='已通过')+btn('驳回',"rejectSlot('"+s.id+"')")])) )}
+function reviewCreatives(){return card('创意审核工作台','FR-P03','<div class="notice">审核状态机：待机审 → 待人工复核 → 已上线 / 已拒绝。禁止使用“最强、第一、100%有效”等绝对化用语。</div>'+table(['创意 / 落地页','审核状态','操作'],ST.creatives.map(c=>[esc(c.name)+'<small>'+esc(c.url)+'</small>',badge(c.status),btn('机器审核',"machineReview('"+c.id+"')",false,c.status!=='待机审')+btn('人工通过',"humanReview('"+c.id+"',true)",true,c.status!=='待人工复核')+btn('拒绝',"humanReview('"+c.id+"',false)",false,c.status!=='待人工复核')])) )}
+function governPage(){return card('流量治理与风控','FR-M07 / FR-P09','<div class="risk-row"><div><b>流量质量与黑名单</b><p>当前设备 demo-device-001；质量 '+ST.quality+'；'+(ST.blocked?'已加入黑名单，将过滤所有请求':'未命中黑名单')+'</p></div>'+btn('配置规则',"openForm('govern')")+'</div>'+[['antifraud','反作弊','重复事件去重，异常设备过滤'],['compliance','广告法合规','本地关键词机审'],['privacy','隐私保护','终端标识脱敏展示']].map(x=>'<div class="risk-row"><div><b>'+x[1]+'</b><p>'+x[2]+'</p></div><button aria-pressed="'+ST[x[0]]+'" onclick="ST.'+x[0]+'=!ST.'+x[0]+';finish(\''+x[1]+'设置已更新\')">'+(ST[x[0]]?'已开启':'已关闭')+'</button></div>').join(''))+card('风控与审核记录','FR-P09',eventHTML(12))}
+function advertiserContractPage(){const rows=ST.contracts.map(c=>[c.id+'<small>'+esc(ST.plans.find(p=>p.id===c.plan)?.name||'')+'</small>',esc(c.media||'—'),c.limit,c.used,badge(c.status||'待媒体确认'),c.status==='待媒体确认'?btn('撤回',"cancelContract('"+c.id+"')"):'—']);return card('保量合约 · 我发起的','FR-P06', '<div class="notice">合约由广告主向媒体发起：媒体确认后才生效；生效期间平台优先锁定这份合约的流量，剩余请求才进入 ADX 竞价。</div>'+table(['合约号 / 计划','申请媒体','锁定请求数','已交付','状态','操作'],rows),btn('+ 向媒体发起合约',"openForm('contract')",true))}
+function mediaContractPage(){const rows=ST.contracts.map(c=>[c.id+'<small>'+esc(c.media||'')+'</small>',esc(ST.plans.find(p=>p.id===c.plan)?.name||''),c.limit,badge(c.status||'待媒体确认'),c.status==='待媒体确认'?btn('确认履约',"confirmContract('"+c.id+"')",true):badge(c.status)]);return card('合约确认 · 媒体方','FR-P06', '<div class="notice">广告主发起的合约在这里确认。确认后该计划进入优先流量池；确认前不占用流量。</div>'+table(['合约号 / 媒体','计划','锁定次数','状态','操作'],rows))}
+function confirmContract(id){let c=ST.contracts.find(x=>x.id===id);if(!c)return;c.status='执行中';c.active=true;finish('媒体已确认合约 '+id+' → 该计划进入优先流量池，剩余流量走 ADX 竞价')}
+function cancelContract(id){let c=ST.contracts.find(x=>x.id===id);if(!c)return;ST.contracts=ST.contracts.filter(x=>x.id!==id);finish('合约 '+id+' 已撤回')}
+function contractPage(){return card('订单与合约管理 · 平台监督','FR-P06', '<div class="notice">平台不发起合约：广告主向媒体发起、媒体确认后生效。平台只监督履约——生效合约的流量优先锁定，其余进入 ADX 竞价。</div>'+table(['合约号 / 计划','媒体','锁定请求数','已交付','状态','操作'],ST.contracts.map(c=>[c.id+'<small>'+esc(ST.plans.find(p=>p.id===c.plan)?.name||'')+'</small>',esc(c.media||'—'),c.limit,c.used,badge(c.status||'待媒体确认'),btn(c.active?'暂停':'恢复',"toggleContract('"+c.id+"')")])))+card('合约变更记录','FR-P06', '<div class="events">'+ST.events.filter(e=>e.text.includes('合约')).slice(0,10).map(e=>'<p>'+new Date(e.at).toLocaleString('zh-CN')+' · '+esc(e.text)+'</p>').join('')+'</div>')}
+function settingsPage(){return card('角色权限与参数配置','FR-P10','<div class="notice">当前身份：'+esc(ST.permission)+'。可在顶部切换四端视角查看不同角色下的页面。</div>'+btn('修改角色与参数',"openForm('settings')",true))+card('数据管理','','<div class="risk-row"><div><b>清空全部数据</b><p>删除账户、计划、创意、请求与财务流水，恢复到初始状态。</p></div>'+btn('清空数据','resetAll()')+'</div>')+card('操作日志','',eventHTML(25))}
+function pageBody(){let p=ST.page;if(p===0&&ST.role<3)return dashboard();if(ST.role===0)return [dashboard,accountPage,delivery,targetPage,advertiserContractPage,reports][p]();if(ST.role===1)return [dashboard,accessPage,()=>card('广告位管理','FR-M04',slotsTable(),btn('+ 注册广告位',"openForm('slot')",true)),mediaContractPage,optimization,settlement,governPage][p]();if(ST.role===2)return [dashboard,reviewAccounts,reviewMedia,reviewCreatives,()=>card('广告位规格与场景','FR-P04',slotsTable(),btn('配置规格',"openForm('slot')")),auctionPage,contractPage,()=>settlement()+card('财务三账','FR-P07',financeTable()),reports,governPage,settingsPage][p]();return p===0?consumerPage():reports()}
+function render(){
+ $('main').innerHTML='<div class="phone-wrap">'+consumerPage()+'</div>';
+}
+$('modal').addEventListener('close',()=>{if(lastFocus?.isConnected)lastFocus.focus();else document.querySelector('.roles .on')?.focus()});
+function field(name,label,value='',type='text',options){return '<label class="field">'+label+(options?'<select name="'+name+'">'+options.map(o=>{let v=typeof o==='object'?o.value:o,t=typeof o==='object'?o.label:o;return '<option value="'+esc(v)+'" '+(String(value)===String(v)?'selected':'')+'>'+esc(t)+'</option>'}).join('')+'</select>':'<input name="'+name+'" type="'+type+'" value="'+esc(value)+'" required '+(type==='number'?'min="0" step="any"':'maxlength="120"')+'>')+'</label>'}
+const pick=(arr)=>arr.map(x=>({value:x.id,label:x.name}));
+function openForm(type,id){let body='',title='',u=ST.units.find(x=>x.id===id),s=ST.slots.find(x=>x.id===id),c=ST.creatives.find(x=>x.id===id);lastFocus=document.activeElement;
+ if(type==='account'){title='企业注册认证';body=field('company','企业名称',ST.company)+field('contact','联系人','林先生');formAction=d=>{ST.company=d.company;ST.account='待审核';finish('广告主已提交认证 → 后台新增待审核账户')}}
+ if(type==='charge'){title='账户充值';body=field('amount','充值金额（元）',10000,'number');formAction=d=>{let a=Number(d.amount);if(!(a>0&&a<=1e8))throw Error('充值金额应大于 0 且不超过一亿元');ST.balance+=a;ST.finance.unshift({id:uid('RC'),at:Date.now(),type:'充值',amount:a});finish('充值 '+money(a)+' 到账 → 充值记录已同步')}}
+ if(type==='plan'){let ep=ST.plans.find(x=>x.id===id);title=ep?'编辑广告计划':'新建广告计划-01';body=field('name','计划名称',ep?.name||'春日焕新 · 品牌增长计划')+field('touch','投放广告位',ep?.touch||'信息流','text',['开屏','信息流','Banner','激励视频'])+field('budget','日预算（元）',ep?.budget||1000,'number')+field('start','开始小时（0–23）',ep?.start??0,'number')+field('end','结束小时（1–24）',ep?.end??24,'number')+field('goal','投放目标',ep?.goal||'品牌曝光','text',['品牌曝光','点击引流','转化增长']);formAction=d=>{if(ST.account!=='已认证'||ST.qual!=='已通过'||ST.frozen)throw Error('请先完成账户和资质审核，并确保账户未冻结');if(!(Number(d.budget)>0&&+d.start>=0&&+d.start<+d.end&&+d.end<=24))throw Error('请填写有效预算与时段');let obj={id:ep?.id||uid('CP'),name:d.name,touch:d.touch,budget:+d.budget,start:+d.start,end:+d.end,goal:d.goal,active:ep?.active??true};if(ep)Object.assign(ep,obj);else ST.plans.push(obj);finish(ep?'广告计划已更新 → 新配置立即生效':'广告计划已创建（投放 '+d.touch+'）→ 只有该广告位的请求才会进入竞价')}}
+ if(type==='unit'){if(!ST.plans.length)return notice('请先创建广告计划');title='广告单元与出价-A08';body=field('name','单元名称',u?.name||'核心人群 · 精准触达')+field('plan','所属计划',u?.plan||ST.plans[0].id,'text',pick(ST.plans))+field('mode','计费方式',u?.mode||'CPM','text',['CPM','CPC','oCPX'])+field('bid','出价（元）',u?.bid||36,'number')+field('cap','日限额（元）',u?.cap||500,'number')+field('region','地域',u?.target.region||ST.target.region,'text',['不限','北京','上海','广州']);formAction=d=>{if(!(+d.bid>0&&+d.cap>0))throw Error('出价与日限额必须大于 0');let obj={id:u?.id||uid('UN'),name:d.name,plan:d.plan,mode:d.mode,bid:+d.bid,cap:+d.cap,target:{...ST.target,region:d.region}};if(u)Object.assign(u,obj);else ST.units.push(obj);finish('广告单元已保存 → 定向与出价已生效')}}
+ if(type==='creative'){if(!ST.units.length)return notice('请先创建广告单元');title='提交广告创意';pendingImage=c?.image||null;
+ body=field('name','创意文案',c?.name||'春日焕新，让好物走进生活')+field('unit','所属单元',c?.unit||ST.units[0].id,'text',pick(ST.units))+field('size','适配广告位尺寸',c?.size||'750 × 360','text',['750 × 360','1080 × 1920','640 × 100','1280 × 720'])+'<label class="field" style="grid-column:1/-1">创意图片<input type="file" accept="image/*" onchange="pickImage(this)"><div class="upload-zone"><img class="upload-prev" id="prev-img" src="'+(pendingImage||'')+'" alt="" style="'+(pendingImage?'':'display:none')+'"><span class="sub">支持 JPG / PNG，建议 1080×1920。图片会随创意一起提交审核，审核通过后在广告位展示。</span></div></label>'+field('material','素材类型',c?.material||'产品主图','text',['产品主图','品牌海报','活动 Banner'])+field('url','落地页地址',c?.url||'https://brand.example/spring');
+ formAction=d=>{if(!/^https?:\/\//.test(d.url))throw Error('请输入 http 或 https 格式的地址');let obj={id:c?.id||uid('CR'),name:d.name,unit:d.unit,size:d.size,url:d.url,material:d.material,image:pendingImage||null,at:c?.at||Date.now(),review:c?.review||[{step:'提交创意',by:'广告主',at:Date.now(),result:'已提交'}],status:'待机审'};if(c){Object.assign(c,obj);c.status='待机审';c.review=c.review||[];c.review.push({step:c.review.length?'修改重提':'提交创意',by:'广告主',at:Date.now(),result:'已提交',note:'内容已修改，需重新审核'});}else ST.creatives.push(obj);pendingImage=null;finish(c?'创意已修改 → 状态重置为待机审，需重新走机审+人工复核':'创意已提交 → 等待平台审核')}}
+ if(type==='target'){title='定向体系-03';body=field('region','地域',ST.target.region,'text',['不限','北京','上海','广州'])+field('interest','兴趣',ST.target.interest,'text',['不限','科技','美妆','运动'])+field('device','设备',ST.target.device,'text',['不限','iOS','Android'])+field('network','网络',ST.target.network,'text',['不限','Wi-Fi','5G'])+field('dmp','DMP 人群包',ST.target.dmp,'text',['不限','新客','老客'])+field('start','开始小时',ST.target.start,'number')+field('end','结束小时',ST.target.end,'number')+field('unit','应用单元','default','text',[{value:'default',label:'仅作为新单元默认值'},...pick(ST.units)]);formAction=d=>{if(!(+d.start>=0&&+d.start<+d.end&&+d.end<=24))throw Error('请输入有效时段');ST.target={region:d.region,interest:d.interest,device:d.device,network:d.network,dmp:d.dmp,start:+d.start,end:+d.end};let unit=ST.units.find(u=>u.id===d.unit);if(unit)unit.target={...ST.target};finish('定向配置已保存 → 下次广告请求使用新条件')}}
+ if(type==='slot'){title='广告位配置-M04 / BR-06';body=field('name','广告位名称',s?.name||'星耀资讯 · 信息流广告位')+field('touch','流量场景',s?.touch||'信息流','text',['开屏','信息流','Banner','激励视频'])+field('size','尺寸规格',s?.size||'750 × 360','text',['750 × 360','1080 × 1920','640 × 100','1280 × 720'])+field('floor','底价 eCPM（元）',s?.floor??10,'number')+field('mode','撮合模式',s?.mode||'竞价','text',['竞价','瀑布流']);formAction=d=>{if(!ST.sdk)throw Error('请先在媒体端完成 SDK 接入');if(!Number.isFinite(+d.floor)||+d.floor<0)throw Error('请输入有效底价');let obj={id:s?.id||uid('SL'),name:d.name,touch:d.touch,size:d.size,floor:+d.floor,mode:d.mode,status:'待审核'};if(s)Object.assign(s,obj);else ST.slots.push(obj);finish('广告位已保存 → 等待平台审核')}}
+ if(type==='share'){title='分成配置';body=field('share','媒体收益分成（%）',ST.share,'number');formAction=d=>{if(!(+d.share>=0&&+d.share<=100))throw Error('比例范围为 0–100');ST.share=+d.share;finish('媒体分成比例已更新；历史流水保持原比例')}}
+ if(type==='credit'){title='信用评级';body=field('credit','信用等级',ST.credit,'text',['A','B','C']);formAction=d=>{ST.credit=d.credit;finish('广告主信用评级已更新')}}
+ if(type==='govern'){title='质量与黑名单-P09';body=field('quality','质量等级',ST.quality,'text',['A','B','C'])+field('blocked','demo-device-001',ST.blocked?'禁止':'允许','text',['允许','禁止']);formAction=d=>{ST.quality=d.quality;ST.blocked=d.blocked==='禁止';finish('流量质量与黑名单已更新 → 竞价实时生效')}}
+ if(type==='settings'||type==='auction'){title='平台参数配置-P10 / BR-09';body=field('floor','平台底价 eCPM（元）',ST.floor,'number')+field('traffic','开放竞价流量比例（%）',ST.traffic,'number')+field('adx','ADX 接入',ST.adx?'已启用':'已关闭','text',['已启用','已关闭'])+field('permission','当前角色',ST.permission,'text',['运营管理员','财务管理员','审核专员']);formAction=d=>{if(!(+d.floor>=0&&+d.traffic>=0&&+d.traffic<=100))throw Error('请检查底价与流量比例范围');ST.floor=+d.floor;ST.traffic=+d.traffic;ST.adx=d.adx==='已启用';ST.permission=d.permission;finish('平台竞价参数与权限已更新')}}
+ if(type==='contract'){if(!ST.plans.length)return notice('请先创建广告计划');title='发起保量合约（广告主 → 媒体）';body=field('plan','锁定计划',ST.plans[0].id,'text',pick(ST.plans))+field('media','申请媒体',ST.mediaStatus==='已通过'?'星耀传媒':'星耀传媒','text',['星耀传媒'])+field('limit','预留广告请求次数',3,'number');formAction=d=>{if(!Number.isInteger(+d.limit)||+d.limit<=0)throw Error('合约次数须为正整数');ST.contracts.push({id:uid('CO'),plan:d.plan,media:d.media,limit:+d.limit,used:0,status:'待媒体确认',active:true});finish('合约已发给 '+d.media+' → 等媒体端确认后才生效；平台只监督履约')}}
+ $('modal-title').textContent=title;$('modal-content').innerHTML='<div class="formgrid">'+body+'</div><p class="sub" id="form-error" role="alert" style="margin-top:15px;color:#a33d36"></p>';$('form').onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));for(let k in d)d[k]=String(d[k]).trim();if(Object.values(d).some(v=>!v))return $('form-error').textContent='请填写完整信息';try{formAction(d);$('modal').close()}catch(err){$('form-error').textContent=err.message}};$('modal').showModal();$('modal').querySelector('input,select,button').focus()
+}
+function downloadHTML(e){e.preventDefault();let source='<!doctype html>\n<!-- 四端：广告主 FR-A01~11 / 媒体 FR-M01~07 / 管理 FR-P01~10 / C端 FR-C01~04；规则 BR-01~11。链路：注册认证→审核→充值→计划/单元/创意→素材上线→SDK/广告位审核→ADX→曝光/点击/转化→扣费分账→结算单。所有状态仅存本机，无网络请求。 -->\n'+document.documentElement.outerHTML;source=source.replace(/<dialog[^>]*open/g,m=>m.replace('open',''));let blob=new Blob([source],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='云合生_四端广告平台.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function sdkLabel(){return ST.mediaStatus==='已通过'?'已接入':(ST.mediaStatus==='待审核'?'待审核':'未接入')}
+function uid(p){return p+'-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,5).toUpperCase()}
+function uploadQual(){if(ST.account==='未认证')return notice('请先提交企业认证');ST.qual='待审核';finish('营业执照与行业许可已提交 → 后台资质待审核')}
+function approveAccount(){if(ST.account!=='待审核')return notice('尚无待审核账户');ST.account='已认证';finish('平台账户审核通过 → 广告主认证状态已更新')}
+function approveQual(){if(ST.qual!=='待审核')return notice('尚无待审核资质');ST.qual='已通过';finish('企业资质审核通过 → 已解锁广告投放')}
+function togglePlan(id){let p=ST.plans.find(x=>x.id===id);p.active=!p.active;finish('计划“'+p.name+'”已'+(p.active?'启用':'暂停'))}
+function delPlan(id){
+ let p=ST.plans.find(x=>x.id===id);if(!p)return;
+ if(!confirm('确定删除计划「'+p.name+'」？将级联删除其下所有广告单元、创意、相关合约与竞价记录。'))return;
+ const unitIds=ST.units.filter(u=>u.plan===id).map(u=>u.id);
+ ST.units=ST.units.filter(u=>u.plan!==id);
+ ST.creatives=ST.creatives.filter(c=>!unitIds.includes(c.unit));
+ ST.contracts=ST.contracts.filter(c=>c.plan!==id);
+ const reqIds=ST.requests.filter(r=>r.candidates&&r.candidates.some(c=>unitIds.includes(c.id))).map(r=>r.id);
+ ST.requests=ST.requests.filter(r=>!reqIds.includes(r.id));
+ ST.finance=ST.finance.filter(f=>!reqIds.includes(f.request));
+ if(reqIds.includes(ST.request))ST.request=null;
+ ST.plans=ST.plans.filter(x=>x.id!==id);
+ finish('计划及其 '+unitIds.length+' 个单元、关联创意/合约/请求已级联删除');
+}
+function delUnit(id){
+ let u=ST.units.find(x=>x.id===id);if(!u)return;
+ if(!confirm('确定删除单元「'+u.name+'」？其下创意将一并删除。'))return;
+ ST.creatives=ST.creatives.filter(c=>c.unit!==id);
+ ST.units=ST.units.filter(x=>x.id!==id);
+ finish('单元及其下创意已删除');
+}
+function delCreative(id){
+ let c=ST.creatives.find(x=>x.id===id);if(!c)return;
+ if(!confirm('确定删除创意「'+c.name+'」？'))return;
+ ST.creatives=ST.creatives.filter(x=>x.id!==id);
+ finish('创意已删除');
+}
+function connectSDK(){ST.mediaStatus='待审核';ST.sdk=false;finish('SDK 接入申请已提交 → 等待平台媒体准入审核')}
+function seedSlots(){
+ if(!ST.sdk)return notice('请先接入 SDK');
+ const defs=[['星耀资讯 · 开屏广告位','开屏','1080 × 1920',20],['星耀资讯 · 信息流广告位','信息流','750 × 360',10],['星耀资讯 · Banner 广告位','Banner','640 × 100',6],['星耀资讯 · 激励视频广告位','激励视频','1280 × 720',15]];
+ let added=0;
+ defs.forEach(d=>{if(ST.slots.some(s=>s.touch===d[1]))return;ST.slots.push({id:uid('SL'),name:d[0],touch:d[1],size:d[2],floor:d[3],mode:'竞价',status:'已通过'});added++});
+ finish(added?('已补齐 '+added+' 个标准广告位（开屏/信息流/Banner/激励视频），均已审核通过'):'四个标准广告位已齐全，无需补齐');
+}
+function seedCreatives(){
+ const defs=[['开屏','1080 × 1920','开屏 · 品牌主视觉'],['信息流','750 × 360','信息流 · 好物种草'],['Banner','640 × 100','Banner · 限时活动'],['激励视频','1280 × 720','激励视频 · 游戏福利']];
+ let np=0,nu=0,nc=0;
+ defs.forEach(d=>{
+  let p=ST.plans.find(x=>x.touch===d[0]);
+  if(!p){p={id:uid('CP'),name:d[0]+' · 专属投放计划',touch:d[0],budget:2000,start:0,end:24,goal:'品牌曝光',active:true};ST.plans.push(p);np++;}
+  let u=ST.units.find(x=>x.plan===p.id);
+  if(!u){u={id:uid('UN'),name:d[0]+' · 竞价单元',plan:p.id,mode:'CPM',bid:40,cap:1000,target:{...ST.target}};ST.units.push(u);nu++;}
+  if(!ST.creatives.some(c=>c.unit===u.id)){ST.creatives.push({id:uid('CR'),name:d[2],unit:u.id,size:d[1],url:'https://brand.example/campaign',material:d[2].split(' · ')[1],image:null,at:Date.now(),review:[{step:'演示数据预置',by:'系统',at:Date.now(),result:'已上线'}],status:'已上线'});nc++;}
+ });
+ finish('四端演示数据已就绪：新增 '+np+' 个计划（各绑一个广告位）、'+nu+' 个单元、'+nc+' 条创意；每个广告位只跟自己的计划竞价，C 端切换触点可看到不同广告');
+}
+function submitMedia(){if(!ST.slots.length)return notice('请先注册广告位');if(ST.mediaStatus==='已通过')return notice('媒体已通过准入');ST.mediaStatus='待审核';finish('媒体准入已提交 → 平台媒体管理出现待审核项')}
+function testTraffic(){notice(ST.mediaStatus==='已通过'&&ST.slots.length?'SDK 握手成功，广告位 '+ST.slots.length+' 个，准入状态：'+ST.mediaStatus:'测试未通过：请先完成 SDK 接入与广告位注册');emit('流量测试：'+(ST.mediaStatus==='已通过'&&ST.slots.length?'接入正常':'接入未完成'))}
+function approveMedia(){if(ST.mediaStatus!=='待审核')return notice('请媒体端先提交准入');ST.mediaStatus='已通过';ST.sdk=true;finish('媒体准入审核通过 → SDK 已接入，流量可参与竞价')}
+function approveSlot(id){ST.slots.find(s=>s.id===id).status='已通过';finish('广告位审核通过 → 可接收对应场景广告请求')}
+function rejectSlot(id){ST.slots.find(s=>s.id===id).status='已拒绝';finish('广告位已驳回 → 请媒体端修改后重新提交')}
+function machineReview(id){let c=ST.creatives.find(x=>x.id===id);if(!c||c.status!=='待机审')return;let hit=ST.compliance&&/最强|第一|100%有效/.test(c.name);c.status=hit?'已拒绝':'待人工复核';c.review=c.review||[];c.review.push({step:'机器审核',by:'审核引擎',at:Date.now(),result:hit?'不通过':'通过',note:hit?'命中广告法绝对化用语':'未命中违禁词'});finish('机器审核'+(hit?'不通过：命中违禁词':'通过，转人工复核'))}
+function humanReview(id,pass){let c=ST.creatives.find(x=>x.id===id);if(!c||c.status!=='待人工复核')return;c.status=pass?'已上线':'已拒绝';c.review=c.review||[];c.review.push({step:'人工复核',by:ST.permission,at:Date.now(),result:pass?'通过':'驳回',note:pass?'创意已上线并进入竞价池':'素材不符合投放规范'});finish('人工复核'+(pass?'通过，创意已上线':'驳回，退回广告主修改'))}
+function toggleContract(id){let c=ST.contracts.find(x=>x.id===id);c.active=!c.active;finish('合约 '+id+' 已'+(c.active?'恢复':'暂停'))}
+function makeBill(){const fs=ST.finance.filter(f=>f.type==='消费'&&!f.bill);if(!fs.length)return notice('暂无未出账的消费收益，请先产生有效扣费');let id=uid('ST');ST.bills.unshift({id,at:Date.now(),amount:fs.reduce((s,f)=>s+f.media,0),count:fs.length,paid:false});fs.forEach(f=>f.bill=id);finish('结算单已生成 → 平台与媒体可查看同一账单')}
+function settleBill(id){let b=ST.bills.find(b=>b.id===id);b.paid=true;finish('结算单 '+id+' 对账一致，已完成结算')}
+const steps=['定向过滤','底价过滤','eCPM 比价','选择赢家','回传创意','曝光与扣费'];
+function auctionPage(){let r=ST.requests.find(x=>x.id===ST.request)||ST.requests[0];return card('竞价请求明细','FR-P05','<div class="row">'+btn('平台竞价配置',"openForm('auction')")+'</div><div class="flow">'+steps.map((s,i)=>'<div class="flow-step '+(r&&((r.stage||ST.step)>i)?'active':'')+'"><b>'+String(i+1).padStart(2,'0')+'</b>'+s+'</div>').join('')+'</div>'+(r?'<div class="notice">请求 '+r.id+' · '+esc(r.touch)+' · 北京 / 科技 / iOS / Wi-Fi / 新客<br>'+esc(r.message||(r.winner?'竞价完成，'+r.winner.name+' 胜出':'无赢家，返回兜底或空广告'))+'</div>'+table(['广告单元','计费','出价','预估 eCPM','过滤结果'],r.candidates.map(c=>[esc(c.name),c.mode,money(c.bid),money(c.ecpm),badge(c.reason||'待过滤')])):'<div class="empty">暂无竞价请求。用户端打开应用后会自动发起请求，并在此生成完整链路记录。</div>'))+card('请求记录','FR-P05',table(['请求号','触点','结果','曝光','点击','转化','操作'],ST.requests.slice(0,8).map(r=>[r.id,r.touch,r.winner?esc(r.winner.name):'未填充 / 兜底',r.impression?'已曝光':'—',r.clicked?'已点击':'—',r.converted?'已转化':'—',btn('查看',"ST.request='"+r.id+"';render()")])))}
+function dailySpent(kind,id){let today=new Date().toDateString();return ST.finance.filter(f=>f.type==='消费'&&f[kind]===id&&new Date(f.at).toDateString()===today).reduce((a,f)=>a+f.amount,0)}
+function eligibility(u,slot){const p=ST.plans.find(p=>p.id===u.plan),h=new Date().getHours(),target=u.target,c=ST.creatives.find(c=>c.unit===u.id&&c.status==='已上线'),cost=u.mode==='CPM'?u.bid/1000:u.bid;if(!slot)return '无已审核场景广告位';if(c&&c.size&&slot.size&&c.size!==slot.size)return '素材尺寸与广告位不符';if(!ST.sdk||ST.mediaStatus!=='已通过')return '媒体未准入';if(!ST.adx)return 'ADX 已关闭';if(ST.blocked)return '设备命中黑名单';if(ST.account!=='已认证'||ST.qual!=='已通过'||ST.frozen)return '账户未通过 / 已冻结';if(!p?.active)return '计划已暂停';if(slot.touch&&(p?.touch||'信息流')!==slot.touch)return '投放广告位不匹配';if(!c)return '无已上线创意';if(h<p.start||h>=p.end||h<target.start||h>=target.end)return '不在投放时段';if([['region','北京'],['interest','科技'],['device','iOS'],['network','Wi-Fi'],['dmp','新客']].some(([k,v])=>target[k]!=='不限'&&target[k]!==v))return '定向不匹配';if(ST.balance<cost)return '余额不足';if(dailySpent('plan',p.id)+cost>p.budget)return '计划预算不足';if(dailySpent('unit',u.id)+cost>u.cap)return '单元日限额不足';return ''}
+function charge(r,event){if(!r.winner)return true;const w=r.winner,trigger=w.mode==='CPM'?'曝光':w.mode==='CPC'?'点击':'转化';if(trigger!==event)return true;if(r.charged)return true;const u=ST.units.find(u=>u.id===w.id),slot=ST.slots.find(s=>s.id===r.slot);let fail=eligibility({...u,bid:w.bid,mode:w.mode},slot);if(fail){notice('计费校验失败：'+fail+'。请重新发起请求');return false}let amount=w.mode==='CPM'?w.bid/1000:w.bid;ST.balance=Math.max(0,ST.balance-amount);ST.finance.unshift({id:uid('TX'),at:Date.now(),type:'消费',amount,media:amount*ST.share/100,request:r.id,plan:w.plan,unit:w.id,event,share:ST.share});r.charged=true;emit(event+'扣费 '+money(amount)+' → 媒体分账 '+money(amount*ST.share/100));return true}
+let stage='idle',splashTimer=null,splashLeft=5;
+function adSlot(cr){
+ if(!cr)return '<div class="ad-art"><div style="padding:34px 16px"><p class="sub">广告位</p></div></div>';
+ if(false)return '<div class="ad-art" onclick="openLp()"><div style="padding:26px 16px"><span class="pill">'+esc(cr.material||'广告')+'</span><h3>'+esc(cr.name)+'</h3><p>好物新体验 · 发现生活的另一面</p></div></div>';
+ return '<div class="ad-art has-img" onclick="openLp()"><img src="'+imgFor(cr)+'" alt=""><div class="cap"><b>'+esc(cr.name)+'</b><span>'+esc(cr.material||'广告')+'</span></div></div>';
+}
+const NEWS=[
+ {t:'“中餐”申遗成功 与世界共品跨越千年的中华饮食智慧',s:'对中国人来说，中餐并非简单的菜品滋味，而是中国文化传承、情感表达、审美体验的重要载体。'},
+ {t:'官方：涉哈尔滨洗浴中心警方通报系谣言',s:'据@黑龙江网络辟谣平台，12月2日网传“哈尔滨某洗浴中心涉嫌非法采集信息”系谣言。'},
+ {t:'政策红利激活消费“新”动能 以“真金白银”补贴惠及百姓',s:'今年9月起，河北对购买1级能效家电产品推出购新补贴，按最终销售价格的15%享受补贴。'},
+ {t:'突破1000万！上海全年入境游客量创历史纪录',s:'12月2日，上海迎来2026年第1000万名入境游客，首次实现年入境游客量超1000万人次。'},
+ {t:'美国今年已出现12例麻疹相关死亡病例 超过2025年水平',s:'美国疾病控制和预防中心数据显示，截至11月24日，美国今年已报告麻疹相关死亡病例12例。'}
+];
+function newsItem(title,summary,withImg){return '<div style="display:flex;gap:10px;padding:12px 0;border-bottom:1px solid #eef2ef">'+(withImg?'<div style="width:96px;height:66px;border-radius:6px;background:linear-gradient(135deg,#cfe0d2,#a9cbb4);flex-shrink:0"></div>':'')+'<div style="flex:1"><b style="font-size:13px;line-height:1.4;display:block">'+esc(title)+'</b><small style="color:#85968b;font-size:11px;line-height:1.5;display:block;margin-top:4px">'+esc(summary)+'</small></div></div>'}
+function feedAd(cr,rid){if(!cr)return '';return '<div style="display:flex;gap:10px;padding:12px 0;border:1px solid #f0d9b8;border-radius:8px;background:#fffaf2;margin:6px 0;cursor:pointer" onclick="openLp(\''+rid+'\')">'+(imgFor(cr)?'<img src="'+imgFor(cr)+'" style="width:96px;height:66px;border-radius:6px;object-fit:cover;flex-shrink:0" alt="">':'<div style="width:96px;height:66px;border-radius:6px;background:linear-gradient(135deg,#f3dfc0,#e7c88f);flex-shrink:0"></div>')+'<div style="flex:1"><span style="font-size:10px;background:#f0d9b8;color:#8a5a17;border-radius:3px;padding:1px 5px">广告</span><b style="font-size:13px;line-height:1.4;display:block;margin-top:3px">'+esc(cr.name)+'</b><small style="color:#85968b;font-size:11px">'+esc(cr.material||'品牌推广')+'</small></div></div>'}
+function bannerAd(cr,rid){if(!cr)return '';return '<div style="margin:8px 0;padding:8px 10px;border:1px solid #f0d9b8;border-radius:8px;background:#fffaf2;display:flex;align-items:center;gap:9px;cursor:pointer" onclick="openLp(\''+rid+'\')"><img src="'+imgFor(cr)+'" style="width:66px;height:46px;border-radius:5px;object-fit:cover;flex-shrink:0;border:1px solid #eadcc4" alt=""><div style="flex:1;min-width:0"><span style="font-size:10px;background:#f0d9b8;color:#8a5a17;border-radius:3px;padding:1px 5px">广告</span><b style="font-size:13px;display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(cr.name)+'</b><small style="color:#85968b;font-size:11px">'+esc(cr.material||'')+'</small></div></div>'}
+function rewardEntry(cr,rid){if(!cr)return '';return '<div style="margin:12px 0;padding:14px;border:1px solid #f0d9b8;border-radius:8px;background:#fffaf2;display:flex;align-items:center;gap:10px;cursor:pointer" onclick="openLp(\''+rid+'\')"><div style="flex:1"><b style="font-size:13px;display:block">看视频 · 领会员奖励</b><small style="color:#85968b;font-size:11px">'+esc(cr.name)+'</small></div><button style="width:auto;padding:6px 14px;font-size:12px;background:#e8a13a;color:#fff;border:0;border-radius:6px">领取</button></div>'}
+function homeHTML(){
+ const head='<div class="phone-top"><span>9:41</span><span>▮▮▮　Wi-Fi　▰</span></div><h3>星耀资讯 <span style="font-size:12px;font-weight:400;color:#64746e">发现好生活</span></h3>';
+ const nav='<div class="phone-nav"><span>首页</span><span>发现</span><span>消息</span><span>我的</span></div>';
+ const get=t=>{const r=ST.requests.find(x=>x.touch===t);return r&&r.creative?{cr:r.creative,rid:r.id}:null};
+ const b=get('Banner'),f=get('信息流'),v=get('激励视频');
+ const list=NEWS.slice(0,1).map(n=>newsItem(n.t,n.s,true)).join('')
+  +(v?rewardEntry(v.cr,v.rid):'')
+  +NEWS.slice(1,3).map(n=>newsItem(n.t,n.s,true)).join('')
+  +(f?feedAd(f.cr,f.rid):'')
+  +NEWS.slice(3).map(n=>newsItem(n.t,n.s,true)).join('');
+ return head+(b?bannerAd(b.cr,b.rid):'')+list+nav;
+}
+function splashLayer(cr){
+ return '<div class="ov-splash">'+(imgFor(cr)?'<img src="'+imgFor(cr)+'" alt="">':'')+'<div class="bar"><span class="pill" style="background:rgba(255,255,255,.88);color:#16301f">广告</span><button class="skip" id="skip-btn" onclick="closeSplash()">跳过 '+splashLeft+'</button></div><div class="body"><b>'+esc(cr.name)+'</b><p>'+esc(cr.material||'')+'</p>'+(cr.pub?'':'<button class="primary" style="margin-top:12px;width:100%" onclick="openLp()">了解详情</button>')+'</div></div>';
+}
+function landingLayer(cr){
+ return '<div class="ov-lp">'+(imgFor(cr)?'<img src="'+imgFor(cr)+'" alt="">':'<div style="height:170px;background:linear-gradient(140deg,#dce9e1,#b8d1bc)"></div>')+'<div class="pad"><span class="pill">'+esc(cr.material||'活动')+'</span><h3>'+esc(cr.name)+'</h3><p class="sub">'+esc(lpPath(cr.url))+'</p><p style="margin:10px 0">春季新品限时上新，精选好物全场包邮，下单立减 30 元。</p><div class="price">¥199</div><div class="btns"><button class="primary" onclick="doConvert()">立即购买</button><button onclick="closeLp()">返回</button></div></div></div>';
+}
+function runBid(force){
+ const slot=ST.slots.find(x=>x.status==='已通过'&&x.touch===ST.touch);
+ if(!slot)return null;
+ const r={id:uid('REQ'),at:Date.now(),touch:ST.touch,slot:slot.id,force:!!force,impression:false,clicked:false,converted:false,stage:6,candidates:[],message:''};
+ r.candidates=ST.units.map(u=>({id:u.id,name:u.name,plan:u.plan,mode:u.mode,bid:u.bid,ecpm:u.mode==='CPM'?u.bid:u.mode==='CPC'?u.bid*0.02*1000:u.bid*0.02*0.1*1000,reason:'待过滤'}));
+ r.candidates.forEach(c=>{const u=ST.units.find(u=>u.id===c.id);c.reason=eligibility(u,slot)||'定向通过'});
+ const fl=Math.max(ST.floor,slot.floor||0);
+ r.candidates.filter(c=>c.reason==='定向通过').forEach(c=>{c.reason=(force||c.ecpm<fl)?'低于底价':'底价通过'});
+ r.ranked=r.candidates.filter(c=>c.reason==='底价通过').sort((a,b)=>slot.mode==='瀑布流'?r.candidates.indexOf(a)-r.candidates.indexOf(b):b.ecpm-a.ecpm);
+ const lock=ST.contracts.find(c=>c.active&&c.status==='执行中'&&c.used<c.limit&&r.ranked.some(u=>u.plan===c.plan));
+ const allocated=(ST.requests.length*37%100)<ST.traffic;
+ r.winner=lock?r.ranked.find(u=>u.plan===lock.plan):allocated?r.ranked[0]:null;
+ if(lock&&r.winner){r.contract=lock.id;r.contractPlan=lock.plan;emit('合约 '+lock.id+' 优先锁定本次请求（已交付 '+lock.used+'/'+lock.limit+'）');}
+ if(r.winner)r.candidates.find(c=>c.id===r.winner.id).reason='竞价胜出';
+ if(r.winner){const c=ST.creatives.find(c=>c.unit===r.winner.id&&c.status==='已上线'&&(!c.size||c.size===slot.size));r.creative=c?{name:c.name,url:c.url,material:c.material,image:c.image,size:c.size}:null;}
+ else r.creative=ST.fallback?{name:'让绿色，成为生活的日常',url:'yhs.org/green/garden',material:fallbackReason(r),image:null,pub:true}:null;
+ r.message=r.winner?('竞价完成，'+r.winner.name+' 胜出'):(r.creative?'无赢家，展示公益广告':'无合格候选，返回空广告');
+ ST.requests.unshift(r);ST.requests=ST.requests.slice(0,60);ST.request=r.id;ST.step=6;
+ persist();
+ return r;
+}
+function autoBoot(){
+ if(ST.role!==3)return;
+ stage='loading';render();
+ setTimeout(()=>{
+  if(ST.role!==3){stage='idle';return;}
+  if(!ST.slots.some(x=>x.status==='已通过')){stage='idle';render();notice('当前场景暂无已审核的广告位');return;}
+  const touches=['开屏','Banner','信息流','激励视频'];
+  const saved=ST.touch;
+  touches.forEach(t=>{
+   ST.touch=t;
+   const r=runBid(false);
+   if(r&&r.winner&&r.creative){
+    r.impression=true;
+    charge(r,'曝光');
+    if(r.contract){const ct=ST.contracts.find(c=>c.id===r.contract);if(ct)ct.used++;}
+    emit(t+'广告曝光已回传 → 曝光与消费已入账');
+   }
+  });
+  ST.touch='开屏';
+  ST.request=ST.requests.find(x=>x.touch==='开屏')?.id||ST.request;
+  splashLeft=5;stage='splash';render();
+  startSplash();
+ },700);
+}
+function startSplash(){
+ clearInterval(splashTimer);
+ splashTimer=setInterval(()=>{
+  splashLeft--;
+  if(splashLeft<=0){closeSplash();return;}
+  const b=document.getElementById('skip-btn');
+  if(b)b.textContent='跳过 '+splashLeft;
+ },1000);
+}
+function closeSplash(){clearInterval(splashTimer);splashTimer=null;stage='feed';render();}
+function focusReq(id){if(id){ST.request=id;persist();}}
+function openLp(id){focusReq(id);const r=ST.requests.find(x=>x.id===ST.request);if(!r||!r.creative)return;if(r.creative.pub)return notice('公益广告不跳转落地页');if(!r.clicked){charge(r,'点击');r.clicked=true;emit(r.touch+'点击回传 → 打开落地页');}r.landing=true;persist();render();}
+function closeLp(){const r=ST.requests.find(x=>x.id===ST.request);if(r){r.landing=false;persist();render();}}
+function doConvert(){const r=ST.requests.find(x=>x.id===ST.request);if(!r)return;if(r.converted)return notice('本次请求已产生转化');charge(r,'转化');r.converted=true;emit(r.touch+'转化回传 → 订单已创建');persist();render();notice('购买成功，转化已回传');}
+function reopenApp(){clearInterval(splashTimer);const r=ST.requests.find(x=>x.id===ST.request);if(r)r.landing=false;stage='idle';splashLeft=5;persist();autoBoot();}
+// 无赢家时把逐候选淘汰原因回显到公益兜底卡片，避免「投放中却不展示」无法自查。
+function fallbackReason(r){
+ if(!r||r.winner)return '公益兜底 · 无合格候选';
+ const skip=['定向通过','底价通过','低于底价','竞价胜出'];
+ const rs=[...new Set((r.candidates||[]).map(c=>c.reason).filter(x=>x&&!skip.includes(x)))];
+ if(!rs.length)return '公益兜底 · 无合格候选';
+ const key=['无已上线创意','素材尺寸与广告位不符','无已审核场景广告位'];
+ const rank=x=>{const i=key.indexOf(x);return i<0?99:i};
+ rs.sort((a,b)=>rank(a)-rank(b));
+ return '公益兜底 · '+rs.slice(0,2).join('、')+(rs.length>2?' 等'+rs.length+'项':'');
+}
+// 各广告位只跟自己触点的计划/创意竞价；缺素材的触点直接暴露出来并可一键补齐。
+function consumerTools(){
+ const touches=['开屏','信息流','Banner','激励视频'];
+ const missing=touches.filter(t=>{
+  const slot=ST.slots.find(s=>s.touch===t&&s.status==='已通过');
+  if(!slot)return false;
+  const p=ST.plans.find(x=>x.touch===t&&x.active);
+  const u=p&&ST.units.find(x=>x.plan===p.id);
+  return !u||!ST.creatives.some(c=>c.unit===u.id&&c.status==='已上线'&&(!c.size||c.size===slot.size));
+ });
+ const results=touches.map(t=>{const r=ST.requests.find(x=>x.touch===t);return t+' '+(r?(r.creative&&!r.creative.pub?'✓ 广告':'✗ 兜底'):'— 无请求')}).join('　');
+ return '<div style="max-width:390px;margin:14px auto;padding:10px 12px;background:#fff;border:1px solid #dfe9e3;border-radius:8px;font-size:12px;color:#4a5c53;line-height:1.7">'
+  +'<b>触点素材自检</b><br>'+(missing.length?('缺少 '+missing.join('、')+' 的可投放创意，这些广告位会展示公益兜底。点「补齐四触点素材」按现有计划生成演示创意。'):'四触点素材齐全，切换触点可查看不同广告。')
+  +'<div style="margin-top:4px;color:#85968b">本轮结果：'+results+'</div>'
+  +'<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">'+btn('补齐四触点素材','fillDemoCreatives()')+btn('重新请求广告','reopenApp()')+'</div></div>';
+}
+// seedCreatives 只补缺失的创意，不覆盖用户已建计划/单元/创意；
+// 清空旧请求后重发一轮，避免原型按历史请求数做的伪随机流量分配恰好漏掉某个触点。
+function fillDemoCreatives(){seedCreatives();ST.requests=[];ST.request=null;persist();reopenApp();notice('已补齐各触点创意，并重新发起一轮四触点竞价')}
+function consumerPage(){
+ const r=ST.requests.find(x=>x.id===ST.request)||ST.requests[0];
+ const cr=r&&r.creative;
+ return '<div class="phone">'+homeHTML()+(stage==='loading'?'<div class="spinner"><i></i></div>':'')+(stage==='splash'&&cr?splashLayer(cr):'')+(r&&r.landing&&cr?landingLayer(cr):'')+'</div>'+consumerTools();
+}
+function setTouch(t){if(ST.touch===t)return;ST.touch=t;ST.request=null;stage='idle';persist();render();autoBoot();}
+function pickImage(input){const f=input.files&&input.files[0];if(!f)return;if(!/^image\//.test(f.type))return notice('请选择图片文件');readImage(f,d=>{pendingImage=d;const p=$('prev-img');if(p){p.src=d;p.style.display='block'}})}
+function readImage(file,cb){const fr=new FileReader();fr.onload=()=>{const img=new Image();img.onload=()=>{const k=Math.min(1,900/Math.max(img.width,img.height));const cv=document.createElement('canvas');cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);cb(cv.toDataURL('image/jpeg',0.78))};img.src=fr.result};fr.readAsDataURL(file)}
+function resetAll(){lastFocus=document.activeElement;$('modal-title').textContent='清空全部数据';$('modal-content').innerHTML='<p>将清空账户、计划、行为、财务及全部操作日志。此操作无法撤销。</p>';$('form').onsubmit=e=>{e.preventDefault();ST=defaults();persist();$('modal').close();render();notice('已恢复初始状态，可以重新开始完整链路')};$('modal').showModal()}
+window.addEventListener('storage',e=>{if(e.key===KEY){try{const lp=ST.page,lr=ST.role;ST=Object.assign(defaults(),JSON.parse(e.newValue)||{});ST.role=lr;ST.page=lp;render()}catch(err){notice('本地状态读取失败')}}});
+persist();render();
+if(ST.role===3){setTimeout(autoBoot,150)}
+</script>
+</body>
+</html>

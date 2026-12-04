@@ -1,0 +1,1483 @@
+{
+  "project": "ad-delivery",
+  "version": "1.0",
+  "entry": "AGENTS.md",
+  "baseline": {
+    "weeks": 10,
+    "person_days": 50,
+    "stages": 6,
+    "wbs": 36,
+    "fr": 37,
+    "br": 16,
+    "ac": 15,
+    "gates": 6,
+    "coverage_threshold": 60
+  },
+  "rules": [
+    ".agent/general/dev-plan.md",
+    ".agent/general/feature-gate.md",
+    ".agent/general/unit-test.md"
+  ],
+  "features": [
+    {
+      "id": "F0.1",
+      "stage": 0,
+      "type": "doc",
+      "title": "需求走查与待确认口径冻结",
+      "wbs": [
+        "T01"
+      ],
+      "rule_ref": "general/dev-plan.md §7 / 需求文档 §8.2 待确认清单",
+      "acceptance": [],
+      "modules": [],
+      "test_files": [],
+      "files": [
+        "docs/待确认口径清单.md",
+        "docs/原型差异表.md"
+      ],
+      "run": "",
+      "requires": [],
+      "assertions": [
+        "7 项待确认口径逐条有结论或标注『待需求方答复』",
+        "四份原型与需求文档的差异逐项列出"
+      ],
+      "commands": []
+    },
+    {
+      "id": "F0.2",
+      "stage": 0,
+      "type": "doc",
+      "title": "库表 DDL、索引与唯一约束",
+      "wbs": [
+        "T02"
+      ],
+      "rule_ref": "backend/tech-stack.md §1.1 / 铁律 2、11",
+      "acceptance": [],
+      "modules": [],
+      "test_files": [],
+      "files": [
+        "deploy/sql/001_init.up.sql"
+      ],
+      "run": "",
+      "requires": [
+        "F0.1"
+      ],
+      "assertions": [
+        "11 张核心表齐备",
+        "consumption 有 UNIQUE(request_id, event_type)",
+        "settlement 有 UNIQUE(media_id, period)",
+        "金额列均为 DECIMAL(18,4)"
+      ],
+      "commands": [
+        {
+          "name": "schema_sanity",
+          "cmd": [
+            "python",
+            "-c",
+            "import re,sys;s=open('deploy/sql/001_init.up.sql',encoding='utf-8').read();t=re.findall(r'CREATE\\s+TABLE',s,re.I);u=re.findall(r'UNIQUE',s,re.I);f=re.findall(r'\\bFLOAT\\b|\\bDOUBLE\\b',s,re.I);print('tables',len(t),'unique',len(u),'float',len(f));sys.exit(0 if len(t)>=11 and len(u)>=3 and not f else 1)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F0.3",
+      "stage": 0,
+      "type": "doc",
+      "title": "接口契约与 OpenAPI 编写",
+      "wbs": [
+        "T03"
+      ],
+      "rule_ref": "backend/constraints.md §5 / 开发计划 6.2",
+      "acceptance": [],
+      "modules": [],
+      "test_files": [],
+      "files": [
+        "docs/api-contract.md",
+        "docs/openapi.yaml"
+      ],
+      "run": "",
+      "requires": [
+        "F0.1"
+      ],
+      "assertions": [
+        "14 个核心接口齐备",
+        "四端接口分组清晰",
+        "错误码表与 constraints.md §5 一致"
+      ],
+      "commands": []
+    },
+    {
+      "id": "F0.4",
+      "stage": 0,
+      "type": "unit",
+      "title": "Redis Lua 原子计数 Demo（P0 硬出口）",
+      "wbs": [
+        "T04"
+      ],
+      "rule_ref": "backend/tech-stack.md §2.2 / 铁律 3 / 开发计划 P0 出口",
+      "acceptance": [],
+      "modules": [
+        "internal/store"
+      ],
+      "test_files": [
+        "internal/store/lua_test.go"
+      ],
+      "files": [],
+      "run": "TestLua_ContractCount",
+      "requires": [
+        "F0.2"
+      ],
+      "assertions": [
+        "100 并发递增后值精确等于 100",
+        "超过 lock_count 时返回 -1 且不超量",
+        "首次递增设置 TTL"
+      ],
+      "commands": [
+        {
+          "name": "unit_tests",
+          "cmd": [
+            "go",
+            "test",
+            "-race",
+            "-count=1",
+            "-run",
+            "TestLua_ContractCount",
+            "./internal/store"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F0.5",
+      "stage": 0,
+      "type": "doc",
+      "title": "compose 编排与容器健康检查",
+      "wbs": [
+        "T05"
+      ],
+      "rule_ref": "开发计划 9.2 / P0 出口",
+      "acceptance": [],
+      "modules": [],
+      "test_files": [],
+      "files": [
+        "deploy/docker-compose.yml",
+        ".env.example"
+      ],
+      "run": "",
+      "requires": [
+        "F0.2"
+      ],
+      "assertions": [
+        "mysql/redis/kafka/minio/nginx 五个服务齐备",
+        "均配置 healthcheck",
+        ".env.example 无真实密钥"
+      ],
+      "commands": []
+    },
+    {
+      "id": "F1.1",
+      "stage": 1,
+      "type": "unit",
+      "title": "Go 工程骨架与路由分组",
+      "wbs": [
+        "T06"
+      ],
+      "rule_ref": "backend/constraints.md §1",
+      "acceptance": [],
+      "modules": [
+        "internal/handler"
+      ],
+      "test_files": [
+        "internal/handler/handler_test.go"
+      ],
+      "files": [],
+      "run": "TestRouter_Groups",
+      "requires": [
+        "F0.3"
+      ],
+      "assertions": [
+        "四端路由分组互不串",
+        "健康检查接口可用",
+        "engine 包不依赖 store"
+      ],
+      "commands": [
+        {
+          "name": "unit_tests",
+          "cmd": [
+            "go",
+            "test",
+            "-race",
+            "-count=1",
+            "-run",
+            "TestRouter_Groups",
+            "./internal/handler"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F1.2",
+      "stage": 1,
+      "type": "unit",
+      "title": "JWT 登录与 RBAC 中间件",
+      "wbs": [
+        "T07"
+      ],
+      "rule_ref": "backend/constraints.md 铁律 10 / frontend/permission.md §2",
+      "acceptance": [
+        "AC-12"
+      ],
+      "modules": [
+        "internal/middleware"
+      ],
+      "test_files": [
+        "internal/middleware/auth_test.go",
+        "internal/middleware/rbac_test.go"
+      ],
+      "files": [],
+      "run": "TestAuth_|TestRBAC_",
+      "requires": [
+        "F1.1"
+      ],
+      "assertions": [
+        "无 token 返回 401",
+        "角色不匹配返回 403",
+        "请求体里的角色字段被忽略",
+        "claim 中的 role 不可被前端伪造"
+      ],
+      "commands": [
+        {
+          "name": "unit_tests",
+          "cmd": [
+            "go",
+            "test",
+            "-race",
+            "-count=1",
+            "-run",
+            "TestAuth_|TestRBAC_",
+            "./internal/middleware"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F1.3",
+      "stage": 1,
+      "type": "unit",
+      "title": "统一响应、错误码与异常恢复",
+      "wbs": [
+        "T08"
+      ],
+      "rule_ref": "backend/constraints.md §5",
+      "acceptance": [],
+      "modules": [
+        "internal/handler"
+      ],
+      "test_files": [
+        "internal/handler/handler_test.go"
+      ],
+      "files": [],
+      "run": "TestResponse_|TestRecover_",
+      "requires": [
+        "F1.1"
+      ],
+      "assertions": [
+        "响应结构为 code/message/data/request_id",
+        "panic 被恢复且返回 500 不泄露堆栈",
+        "六类错误码与文档一致"
+      ],
+      "commands": [
+        {
+          "name": "unit_tests",
+          "cmd": [
+            "go",
+            "test",
+            "-race",
+            "-count=1",
+            "-run",
+            "TestResponse_|TestRecover_",
+            "./internal/handler"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F1.4",
+      "stage": 1,
+      "type": "unit",
+      "title": "配置、日志与 request_id 透传",
+      "wbs": [
+        "T09"
+      ],
+      "rule_ref": "backend/constraints.md §6",
+      "acceptance": [],
+      "modules": [
+        "internal/middleware"
+      ],
+      "test_files": [
+        "internal/middleware/logging_test.go"
+      ],
+      "files": [],
+      "run": "TestRequestID_",
+      "requires": [
+        "F1.1"
+      ],
+      "assertions": [
+        "每个请求生成 request_id",
+        "日志为结构化 key=value",
+        "request_id 进入下游与 Kafka 消息头"
+      ],
+      "commands": [
+        {
+          "name": "unit_tests",
+          "cmd": [
+            "go",
+            "test",
+            "-race",
+            "-count=1",
+            "-run",
+            "TestRequestID_",
+            "./internal/middleware"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F1.5",
+      "stage": 1,
+      "type": "unit",
+      "title": "三端 SPA 骨架与路由守卫",
+      "wbs": [
+        "T10"
+      ],
+      "rule_ref": "frontend/permission.md §3 / frontend/code-style.md §1",
+      "acceptance": [],
+      "modules": [
+        "web/admin",
+        "web/advertiser",
+        "web/media"
+      ],
+      "test_files": [
+        "web/shared/src/router/guard.spec.ts"
+      ],
+      "files": [],
+      "run": "",
+      "requires": [
+        "F0.3"
+      ],
+      "assertions": [
+        "未登录跳登录页",
+        "角色不匹配跳 403 页",
+        "角色从 /auth/me 获取，不读 localStorage"
+      ],
+      "commands": [
+        {
+          "name": "frontend_test",
+          "cmd": [
+            "npx",
+            "vitest",
+            "run",
+            "guard"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F2.1",
+      "stage": 2,
+      "type": "unit",
+      "title": "广告主账户、资质与充值",
+      "wbs": [
+        "T11"
+      ],
+      "rule_ref": "FR-A01~A03 / 铁律 1、12",
+      "acceptance": [
+        "AC-01"
+      ],
+      "modules": [
+        "internal/service"
+      ],
+      "test_files": [
+        "internal/service/account_test.go"
+      ],
+      "files": [],
+      "run": "TestAccount_",
+      "requires": [
+        "F1.2",
+        "F1.3"
+      ],
+      "assertions": [
+        "注册后状态为待审核",
+        "充值后余额为 DECIMAL 精确值",
+        "充值流水 +1 且只增不改",
+        "余额不足创建计划被拒"
+      ],
+      "commands": [
+        {
+          "name": "unit_tests",
+          "cmd": [
+            "go",
+            "test",
+            "-race",
+            "-count=1",
+            "-run",
+            "TestAccount_",
+            "./internal/service"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F2.2",
+      "stage": 2,
+      "type": "unit",
+      "title": "广告计划 CRUD 与预算控制",
+      "wbs": [
+        "T12"
+      ],
+      "rule_ref": "FR-A04 / 铁律 1",
+      "acceptance": [
+        "AC-02"
+      ],
+      "modules": [
+        "internal/service"
+      ],
+      "test_files": [
+        "internal/service/campaign_test.go"
+      ],
+      "files": [],
+      "run": "TestCampaign_",
+      "requires": [
+        "F2.1"
+      ],
+      "assertions": [
+        "计划-单元-创意父子关系正确",
+        "预算字段为 DECIMAL",
+        "删除计划时子资源不成孤儿"
+      ],
+      "commands": [
+        {
+          "name": "unit_tests",
+          "cmd": [
+            "go",
+            "test",
+            "-race",
+            "-count=1",
+            "-run",
+            "TestCampaign_",
+            "./internal/service"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F2.3",
+      "stage": 2,
+      "type": "unit",
+      "title": "广告单元与六维定向配置",
+      "wbs": [
+        "T13"
+      ],
+      "rule_ref": "FR-A05、FR-A07 / 需求文档 §6.1",
+      "acceptance": [
+        "AC-03"
+      ],
+      "modules": [
+        "internal/service"
+      ],
+      "test_files": [
+        "internal/service/unit_test.go"
+      ],
+      "files": [],
+      "run": "TestUnit_",
+      "requires": [
+        "F2.2"
+      ],
+      "assertions": [
+        "六维定向字段齐全可序列化",
+        "出价类型限定在 CPM/CPC/oCPX",
+        "日限额必须 > 0"
+      ],
+      "commands": [
+        {
+          "name": "unit_tests",
+          "cmd": [
+            "go",
+            "test",
+            "-race",
+            "-count=1",
+            "-run",
+            "TestUnit_",
+            "./internal/service"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F2.4",
+      "stage": 2,
+      "type": "unit",
+      "title": "创意上传与 MinIO 接入",
+      "wbs": [
+        "T14"
+      ],
+      "rule_ref": "backend/tech-stack.md §4",
+      "acceptance": [],
+      "modules": [
+        "internal/store"
+      ],
+      "test_files": [
+        "internal/store/minio_test.go"
+      ],
+      "files": [],
+      "run": "TestMinio_",
+      "requires": [
+        "F2.2"
+      ],
+      "assertions": [
+        "图片 ≤2MB 且格式白名单校验",
+        "DB 只存 object_key 与 sha256",
+        "资质文件走私有桶 + 预签名 URL（≤15min）"
+      ],
+      "commands": [
+        {
+          "name": "unit_tests",
+          "cmd": [
+            "go",
+            "test",
+            "-race",
+            "-count=1",
+            "-run",
+            "TestMinio_",
+            "./internal/store"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F2.5",
+      "stage": 2,
+      "type": "unit",
+      "title": "审核状态机与机审规则引擎",
+      "wbs": [
+        "T15"
+      ],
+      "rule_ref": "铁律 8 / 开发计划 5.4 / BR-08",
+      "acceptance": [
+        "AC-08"
+      ],
+      "modules": [
+        "internal/service",
+        "internal/model"
+      ],
+      "test_files": [
+        "internal/service/audit_test.go"
+      ],
+      "files": [],
+      "run": "TestAudit_",
+      "requires": [
+        "F2.4"
+      ],
+      "assertions": [
+        "待机审→待人工复核→已上线 合法",
+        "非法迁移返回 ErrIllegalTransition",
+        "驳回后重提必须回到待机审",
+        "极限词命中进入人工复核"
+      ],
+      "commands": [
+        {
+          "name": "unit_tests",
+          "cmd": [
+            "go",
+            "test",
+            "-race",
+            "-count=1",
+            "-run",
+            "TestAudit_",
+            "./internal/service"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F2.6",
+      "stage": 2,
+      "type": "unit",
+      "title": "审核工作台与时间线留痕",
+      "wbs": [
+        "T16"
+      ],
+      "rule_ref": "FR-A13、FR-P03",
+      "acceptance": [
+        "AC-08"
+      ],
+      "modules": [
+        "web/admin"
+      ],
+      "test_files": [
+        "web/admin/src/views/audit/audit.spec.ts"
+      ],
+      "files": [],
+      "run": "",
+      "requires": [
+        "F2.5"
+      ],
+      "assertions": [
+        "时间线含 from/to/操作人/原因/时间",
+        "驳回原因可查",
+        "重提后时间线出现新的一轮"
+      ],
+      "commands": [
+        {
+          "name": "frontend_test",
+          "cmd": [
+            "npx",
+            "vitest",
+            "run",
+            "audit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F3.1",
+      "stage": 3,
+      "type": "unit",
+      "title": "广告位注册与规格/底价配置",
+      "wbs": [
+        "T17"
+      ],
+      "rule_ref": "FR-M02、FR-M04 / 铁律 7",
+      "acceptance": [
+        "AC-06"
+      ],
+      "modules": [
+        "internal/service"
+      ],
+      "test_files": [
+        "internal/service/slot_test.go"
+      ],
+      "files": [],
+      "run": "TestSlot_",
+      "requires": [
+        "F1.4"
+      ],
+      "assertions": [
+        "广告位含尺寸/底价/模式",
+        "改底价后下一次竞价立即生效",
+        "模式限定在竞价/瀑布流"
+      ],
+      "commands": [
+        {
+          "name": "unit_tests",
+          "cmd": [
+            "go",
+            "test",
+            "-race",
+            "-count=1",
+            "-run",
+            "TestSlot_",
+            "./internal/service"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F3.2",
+      "stage": 3,
+      "type": "unit",
+      "title": "定向匹配器（六维内存规则）",
+      "wbs": [
+        "T18"
+      ],
+      "rule_ref": "backend/bidding-engine.md §2 步骤1",
+      "acceptance": [
+        "AC-03",
+        "AC-09"
+      ],
+      "modules": [
+        "internal/engine"
+      ],
+      "test_files": [
+        "internal/engine/matcher_test.go"
+      ],
+      "files": [],
+      "run": "TestMatcher_",
+      "requires": [
+        "F2.3"
+      ],
+      "assertions": [
+        "六维任一不匹配即淘汰",
+        "时段边界包含起止",
+        "账户冻结/余额不足即淘汰",
+        "淘汰原因落在枚举内"
+      ],
+      "commands": [
+        {
+          "name": "unit_tests",
+          "cmd": [
+            "go",
+            "test",
+            "-race",
+            "-count=1",
+            "-run",
+            "TestMatcher_",
+            "./internal/engine"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F3.3",
+      "stage": 3,
+      "type": "unit",
+      "title": "eCPM 换算与比价器",
+      "wbs": [
+        "T19"
+      ],
+      "rule_ref": "backend/bidding-engine.md §3 / BR-14",
+      "acceptance": [
+        "AC-09"
+      ],
+      "modules": [
+        "internal/engine"
+      ],
+      "test_files": [
+        "internal/engine/ecpm_test.go"
+      ],
+      "files": [],
+      "run": "TestECPM_",
+      "requires": [
+        "F3.2"
+      ],
+      "assertions": [
+        "CPM=bid",
+        "CPC=bid×pCTR×1000",
+        "oCPX=bid×pCTR×pCVR×1000",
+        "pCTR/pCVR 从 Config 读，不写死",
+        "全程 decimal，无 float"
+      ],
+      "commands": [
+        {
+          "name": "unit_tests",
+          "cmd": [
+            "go",
+            "test",
+            "-race",
+            "-count=1",
+            "-run",
+            "TestECPM_",
+            "./internal/engine"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F3.4",
+      "stage": 3,
+      "type": "unit",
+      "title": "底价过滤与瀑布流模式",
+      "wbs": [
+        "T20"
+      ],
+      "rule_ref": "backend/bidding-engine.md §4 / 铁律 7 / BR-13",
+      "acceptance": [
+        "AC-09"
+      ],
+      "modules": [
+        "internal/engine"
+      ],
+      "test_files": [
+        "internal/engine/floor_test.go"
+      ],
+      "files": [],
+      "run": "TestFloor_",
+      "requires": [
+        "F3.1",
+        "F3.3"
+      ],
+      "assertions": [
+        "底价取 max(平台, 广告位)",
+        "等于底价通过、小于淘汰",
+        "瀑布流按预设顺序询问而非比价"
+      ],
+      "commands": [
+        {
+          "name": "unit_tests",
+          "cmd": [
+            "go",
+            "test",
+            "-race",
+            "-count=1",
+            "-run",
+            "TestFloor_",
+            "./internal/engine"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F3.5",
+      "stage": 3,
+      "type": "unit",
+      "title": "六步竞价编排与淘汰原因",
+      "wbs": [
+        "T21"
+      ],
+      "rule_ref": "backend/bidding-engine.md §2、§6 / BR-13~16",
+      "acceptance": [
+        "AC-14"
+      ],
+      "modules": [
+        "internal/engine"
+      ],
+      "test_files": [
+        "internal/engine/engine_test.go"
+      ],
+      "files": [],
+      "run": "TestEngine_",
+      "requires": [
+        "F3.4"
+      ],
+      "assertions": [
+        "六步顺序固定",
+        "赢家无淘汰原因、落选均有枚举内原因",
+        "无赢家时兜底且不扣费",
+        "同输入两次结果一致（纯函数）"
+      ],
+      "commands": [
+        {
+          "name": "unit_tests",
+          "cmd": [
+            "go",
+            "test",
+            "-race",
+            "-count=1",
+            "-run",
+            "TestEngine_",
+            "./internal/engine"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F3.6",
+      "stage": 3,
+      "type": "unit",
+      "title": "合约三方流转与优先流量池",
+      "wbs": [
+        "T22"
+      ],
+      "rule_ref": "backend/constraints.md 铁律 3、4、9 / 开发计划 5.1",
+      "acceptance": [
+        "AC-13"
+      ],
+      "modules": [
+        "internal/service",
+        "internal/model"
+      ],
+      "test_files": [
+        "internal/service/contract_test.go"
+      ],
+      "files": [],
+      "run": "TestContract_",
+      "requires": [
+        "F2.2",
+        "F3.1",
+        "F0.4"
+      ],
+      "assertions": [
+        "待媒体确认不占流量",
+        "确认后进入优先池且计数原子递增",
+        "达量后释放回 ADX",
+        "平台无发起合约接口",
+        "100 并发不超量"
+      ],
+      "commands": [
+        {
+          "name": "unit_tests",
+          "cmd": [
+            "go",
+            "test",
+            "-race",
+            "-count=1",
+            "-run",
+            "TestContract_",
+            "./internal/service"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F3.7",
+      "stage": 3,
+      "type": "unit",
+      "title": "曝光/点击/转化事件上报",
+      "wbs": [
+        "T23"
+      ],
+      "rule_ref": "backend/tech-stack.md §3 / FR-C02~C04",
+      "acceptance": [
+        "AC-11"
+      ],
+      "modules": [
+        "internal/handler"
+      ],
+      "test_files": [
+        "internal/handler/event_test.go"
+      ],
+      "files": [],
+      "run": "TestEvent_",
+      "requires": [
+        "F3.5"
+      ],
+      "assertions": [
+        "三类事件各自落库",
+        "上报接口不阻塞竞价链路",
+        "缺 request_id 直接 400"
+      ],
+      "commands": [
+        {
+          "name": "unit_tests",
+          "cmd": [
+            "go",
+            "test",
+            "-race",
+            "-count=1",
+            "-run",
+            "TestEvent_",
+            "./internal/handler"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F3.8",
+      "stage": 3,
+      "type": "unit",
+      "title": "Kafka 生产消费与幂等去重",
+      "wbs": [
+        "T24"
+      ],
+      "rule_ref": "backend/tech-stack.md §3.2 / 铁律 5",
+      "acceptance": [
+        "AC-15"
+      ],
+      "modules": [
+        "internal/event"
+      ],
+      "test_files": [
+        "internal/event/event_test.go"
+      ],
+      "files": [],
+      "run": "TestEvent_",
+      "requires": [
+        "F3.7"
+      ],
+      "assertions": [
+        "分区键为 request_id",
+        "重投不重复扣费",
+        "落库成功后才 commit 位点",
+        "失败进 DLQ 不静默丢弃"
+      ],
+      "commands": [
+        {
+          "name": "unit_tests",
+          "cmd": [
+            "go",
+            "test",
+            "-race",
+            "-count=1",
+            "-run",
+            "TestEvent_",
+            "./internal/event"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F4.1",
+      "stage": 4,
+      "type": "unit",
+      "title": "分账快照与消费流水",
+      "wbs": [
+        "T25"
+      ],
+      "rule_ref": "backend/constraints.md 铁律 6、12 / 开发计划 5.3",
+      "acceptance": [
+        "AC-15"
+      ],
+      "modules": [
+        "internal/service"
+      ],
+      "test_files": [
+        "internal/service/billing_test.go"
+      ],
+      "files": [],
+      "run": "TestBilling_",
+      "requires": [
+        "F3.8"
+      ],
+      "assertions": [
+        "扣费瞬间快照 share_ratio",
+        "改比例不影响历史流水",
+        "流水无 UPDATE/DELETE",
+        "DECIMAL 累加 1000 次无误差"
+      ],
+      "commands": [
+        {
+          "name": "unit_tests",
+          "cmd": [
+            "go",
+            "test",
+            "-race",
+            "-count=1",
+            "-run",
+            "TestBilling_",
+            "./internal/service"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F4.2",
+      "stage": 4,
+      "type": "unit",
+      "title": "结算单生成与对账任务",
+      "wbs": [
+        "T26"
+      ],
+      "rule_ref": "backend/constraints.md 铁律 11 / BR-15",
+      "acceptance": [
+        "AC-07"
+      ],
+      "modules": [
+        "internal/service"
+      ],
+      "test_files": [
+        "internal/service/settlement_test.go"
+      ],
+      "files": [],
+      "run": "TestSettlement_",
+      "requires": [
+        "F4.1"
+      ],
+      "assertions": [
+        "结算金额 = Σ(消费 × 快照比例)",
+        "同 media_id+period 只产出 1 张",
+        "定时任务重跑幂等"
+      ],
+      "commands": [
+        {
+          "name": "unit_tests",
+          "cmd": [
+            "go",
+            "test",
+            "-race",
+            "-count=1",
+            "-run",
+            "TestSettlement_",
+            "./internal/service"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F4.3",
+      "stage": 4,
+      "type": "unit",
+      "title": "多维报表与下钻查询",
+      "wbs": [
+        "T27"
+      ],
+      "rule_ref": "FR-P08、FR-A09~A10",
+      "acceptance": [
+        "AC-04",
+        "AC-10"
+      ],
+      "modules": [
+        "internal/service"
+      ],
+      "test_files": [
+        "internal/service/report_test.go"
+      ],
+      "files": [],
+      "run": "TestReport_",
+      "requires": [
+        "F4.1"
+      ],
+      "assertions": [
+        "报表求和与流水一致",
+        "四端只能看自己维度的数据",
+        "ROI 分母为 0 时不出现 Inf"
+      ],
+      "commands": [
+        {
+          "name": "unit_tests",
+          "cmd": [
+            "go",
+            "test",
+            "-race",
+            "-count=1",
+            "-run",
+            "TestReport_",
+            "./internal/service"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F4.4",
+      "stage": 4,
+      "type": "unit",
+      "title": "投放诊断页（淘汰原因）",
+      "wbs": [
+        "T28"
+      ],
+      "rule_ref": "FR-A11、FR-P11 / backend/bidding-engine.md §6",
+      "acceptance": [
+        "AC-14"
+      ],
+      "modules": [
+        "web/admin"
+      ],
+      "test_files": [
+        "web/admin/src/views/diagnosis/diagnosis.spec.ts"
+      ],
+      "files": [],
+      "run": "",
+      "requires": [
+        "F3.5"
+      ],
+      "assertions": [
+        "每个候选都显示 eCPM 与淘汰原因",
+        "按原因分组统计",
+        "不隐藏落选候选"
+      ],
+      "commands": [
+        {
+          "name": "frontend_test",
+          "cmd": [
+            "npx",
+            "vitest",
+            "run",
+            "diagnosis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F4.5",
+      "stage": 4,
+      "type": "unit",
+      "title": "风控合规与字段脱敏",
+      "wbs": [
+        "T29"
+      ],
+      "rule_ref": "FR-P09、FR-P10",
+      "acceptance": [
+        "AC-12"
+      ],
+      "modules": [
+        "internal/middleware",
+        "internal/service"
+      ],
+      "test_files": [
+        "internal/middleware/mask_test.go"
+      ],
+      "files": [],
+      "run": "TestMask_",
+      "requires": [
+        "F1.4"
+      ],
+      "assertions": [
+        "手机号中间四位脱敏",
+        "操作日志含操作人/IP/动作",
+        "黑名单媒体被拒"
+      ],
+      "commands": [
+        {
+          "name": "unit_tests",
+          "cmd": [
+            "go",
+            "test",
+            "-race",
+            "-count=1",
+            "-run",
+            "TestMask_",
+            "./internal/middleware"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F4.6",
+      "stage": 4,
+      "type": "unit",
+      "title": "C 端四类触点与落地页",
+      "wbs": [
+        "T30"
+      ],
+      "rule_ref": "FR-C01、FR-C05",
+      "acceptance": [
+        "AC-11"
+      ],
+      "modules": [
+        "web/consumer"
+      ],
+      "test_files": [
+        "web/consumer/src/touch.spec.ts"
+      ],
+      "files": [],
+      "run": "",
+      "requires": [
+        "F3.7"
+      ],
+      "assertions": [
+        "开屏/信息流/Banner/激励视频四类可展示",
+        "曝光与点击各自回传",
+        "无广告可投时走公益兜底"
+      ],
+      "commands": [
+        {
+          "name": "frontend_test",
+          "cmd": [
+            "npx",
+            "vitest",
+            "run",
+            "touch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F4.7",
+      "stage": 4,
+      "type": "unit",
+      "title": "四端权限隔离联调",
+      "wbs": [
+        "T31"
+      ],
+      "rule_ref": "frontend/permission.md §2 / 铁律 9、10",
+      "acceptance": [
+        "AC-12"
+      ],
+      "modules": [
+        "internal/handler"
+      ],
+      "test_files": [
+        "internal/handler/permission_test.go"
+      ],
+      "files": [],
+      "run": "TestPermission_",
+      "requires": [
+        "F1.2",
+        "F3.6"
+      ],
+      "assertions": [
+        "广告主确认合约 403",
+        "媒体创建计划 403",
+        "平台创建合约 404",
+        "跨账户查资源 404",
+        "越权时数据库无状态变化"
+      ],
+      "commands": [
+        {
+          "name": "unit_tests",
+          "cmd": [
+            "go",
+            "test",
+            "-race",
+            "-count=1",
+            "-run",
+            "TestPermission_",
+            "./internal/handler"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F5.1",
+      "stage": 5,
+      "type": "gate",
+      "title": "Go 单测补齐与覆盖率 ≥60%",
+      "wbs": [
+        "T32"
+      ],
+      "rule_ref": "general/unit-test.md §3 T8 / 开发计划 G2",
+      "acceptance": [],
+      "modules": [],
+      "test_files": [],
+      "files": [],
+      "run": "",
+      "requires": [
+        "F3.5",
+        "F4.1"
+      ],
+      "assertions": [
+        "核心模块覆盖率 ≥60%",
+        "engine 与 service/billing ≥75%",
+        "go test -race -count=1 ./... 全绿"
+      ],
+      "commands": [
+        {
+          "name": "coverage",
+          "cmd": [
+            "make",
+            "coverage"
+          ]
+        },
+        {
+          "name": "all_tests",
+          "cmd": [
+            "go",
+            "test",
+            "-race",
+            "-count=1",
+            "./..."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F5.2",
+      "stage": 5,
+      "type": "unit",
+      "title": "前端 Vitest 与交互回归",
+      "wbs": [
+        "T33"
+      ],
+      "rule_ref": "general/unit-test.md §5",
+      "acceptance": [],
+      "modules": [],
+      "test_files": [],
+      "files": [],
+      "run": "",
+      "requires": [
+        "F4.7"
+      ],
+      "assertions": [
+        "四端 vitest 全绿",
+        "tsc --noEmit 通过",
+        "eslint 无 error"
+      ],
+      "commands": [
+        {
+          "name": "frontend_all",
+          "cmd": [
+            "npx",
+            "vitest",
+            "run"
+          ]
+        },
+        {
+          "name": "typecheck",
+          "cmd": [
+            "npx",
+            "tsc",
+            "--noEmit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F5.3",
+      "stage": 5,
+      "type": "gate",
+      "title": "竞价评测集 100 条可复现",
+      "wbs": [
+        "T34"
+      ],
+      "rule_ref": "backend/bidding-engine.md §10",
+      "acceptance": [
+        "AC-14"
+      ],
+      "modules": [],
+      "test_files": [],
+      "files": [],
+      "run": "",
+      "requires": [
+        "F3.5"
+      ],
+      "assertions": [
+        "100 条请求逐条产出赢家与淘汰分布",
+        "两次运行结果完全一致",
+        "合约优先于竞价的分配比例正确"
+      ],
+      "commands": [
+        {
+          "name": "bid_eval",
+          "cmd": [
+            "python",
+            "scripts/bid_eval.py"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F5.4",
+      "stage": 5,
+      "type": "gate",
+      "title": "20 并发压测与调优",
+      "wbs": [
+        "T35"
+      ],
+      "rule_ref": "general/dev-plan.md §5 G5 / general/acceptance.md §5",
+      "acceptance": [],
+      "modules": [],
+      "test_files": [],
+      "files": [],
+      "run": "",
+      "requires": [
+        "F5.1"
+      ],
+      "assertions": [
+        "竞价 P95 ≤300ms",
+        "曝光上报 P95 ≤200ms",
+        "压测期间零重复扣费、零负余额"
+      ],
+      "commands": [
+        {
+          "name": "k6_load",
+          "cmd": [
+            "k6",
+            "run",
+            "scripts/load_test.js"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F5.5",
+      "stage": 5,
+      "type": "gate",
+      "title": "干净环境部署复演与演示脚本",
+      "wbs": [
+        "T36"
+      ],
+      "rule_ref": "general/dev-plan.md §2 P5 出口 / G6",
+      "acceptance": [],
+      "modules": [],
+      "test_files": [],
+      "files": [],
+      "run": "",
+      "requires": [
+        "F5.4"
+      ],
+      "assertions": [
+        "克隆后 10 分钟内起全栈",
+        "15 条 AC 全过",
+        "8 分钟演示路径可走完"
+      ],
+      "commands": [
+        {
+          "name": "deploy_check",
+          "cmd": [
+            "python",
+            "scripts/deploy_check.py"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+-- 回滚 001_init：按外键依赖逆序删除
+SET NAMES utf8mb4;
+SET FOREIGN_KEY_CHECKS = 0;
+
+DROP TABLE IF EXISTS operation_log;
+DROP TABLE IF EXISTS recharge_record;
+DROP TABLE IF EXISTS settlement;
+DROP TABLE IF EXISTS consumption;
+DROP TABLE IF EXISTS bid_candidate;
+DROP TABLE IF EXISTS bid_request;
+DROP TABLE IF EXISTS contract;
+DROP TABLE IF EXISTS media_slot;
+DROP TABLE IF EXISTS media;
+DROP TABLE IF EXISTS audit_timeline;
+DROP TABLE IF EXISTS creative;
+DROP TABLE IF EXISTS ad_unit;
+DROP TABLE IF EXISTS campaign;
+DROP TABLE IF EXISTS advertiser;
+
+SET FOREIGN_KEY_CHECKS = 1;

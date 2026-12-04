@@ -1,0 +1,50 @@
+{
+  "feature": "F2.6",
+  "title": "审核工作台与时间线留痕",
+  "stage": 2,
+  "type": "unit",
+  "wbs": [
+    "T16"
+  ],
+  "acceptance": [
+    "AC-08"
+  ],
+  "result": "PASS",
+  "at": "2026-12-03T22:08:47+08:00",
+  "checks": [
+    {
+      "name": "S1 前置功能点",
+      "status": "PASS",
+      "note": "前置 F2.5 均已通过"
+    },
+    {
+      "name": "S2 模块单测",
+      "status": "PASS",
+      "note": "1 个模块均有测试"
+    },
+    {
+      "name": "S3 交付文件",
+      "status": "PASS",
+      "note": "1 个文件齐备"
+    },
+    {
+      "name": "S4 代码规范",
+      "status": "PASS",
+      "note": "gofmt / go vet 通过"
+    },
+    {
+      "name": "S5 功能点命令",
+      "status": "PASS",
+      "note": "1 条命令"
+    }
+  ],
+  "commands": [
+    {
+      "name": "frontend_test",
+      "cmd": "npx vitest run audit",
+      "exit": 0,
+      "output": ""
+    }
+  ],
+  "notes": "由 scripts/feature_gate.py 自动生成，禁止手改"
+}

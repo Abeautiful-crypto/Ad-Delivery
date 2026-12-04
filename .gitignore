@@ -19,8 +19,16 @@ coverage.xml
 *.coverprofile
 profile.cov
 
-# Dependency directories (remove the comment below to include it)
-# vendor/
+# Dependency directories
+node_modules/
+
+# Frontend build artifacts
+web/*/dist/
+
+# Playwright CLI session artifacts
+.playwright-cli/
+adv-before.yaml
+*.log
 
 # Go workspace file
 go.work

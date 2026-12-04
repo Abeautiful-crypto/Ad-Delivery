@@ -1,0 +1,50 @@
+{
+  "feature": "F3.6",
+  "title": "合约三方流转与优先流量池",
+  "stage": 3,
+  "type": "unit",
+  "wbs": [
+    "T22"
+  ],
+  "acceptance": [
+    "AC-13"
+  ],
+  "result": "PASS",
+  "at": "2026-12-04T10:50:28+08:00",
+  "checks": [
+    {
+      "name": "S1 前置功能点",
+      "status": "PASS",
+      "note": "前置 F2.2, F3.1, F0.4 均已通过"
+    },
+    {
+      "name": "S2 模块单测",
+      "status": "PASS",
+      "note": "2 个模块均有测试"
+    },
+    {
+      "name": "S3 交付文件",
+      "status": "PASS",
+      "note": "1 个文件齐备"
+    },
+    {
+      "name": "S4 代码规范",
+      "status": "PASS",
+      "note": "gofmt / go vet 通过"
+    },
+    {
+      "name": "S5 功能点命令",
+      "status": "PASS",
+      "note": "1 条命令"
+    }
+  ],
+  "commands": [
+    {
+      "name": "unit_tests",
+      "cmd": "go test -race -count=1 -run TestContract_ ./internal/service",
+      "exit": 0,
+      "output": "ok  \tgithub.com/yunhesheng/ad-delivery/internal/service\t5.381s"
+    }
+  ],
+  "notes": "由 scripts/feature_gate.py 自动生成，禁止手改"
+}

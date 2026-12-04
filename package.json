@@ -1,0 +1,16 @@
+{
+  "name": "ad-delivery-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "build:web": "vite build --config web/admin/vite.config.ts && vite build --config web/advertiser/vite.config.ts && vite build --config web/media/vite.config.ts && vite build --config web/consumer/vite.config.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  }
+}

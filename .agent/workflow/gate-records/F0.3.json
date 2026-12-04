@@ -1,0 +1,41 @@
+{
+  "feature": "F0.3",
+  "title": "接口契约与 OpenAPI 编写",
+  "stage": 0,
+  "type": "doc",
+  "wbs": [
+    "T03"
+  ],
+  "acceptance": [],
+  "result": "PASS",
+  "at": "2026-12-03T18:52:11+08:00",
+  "checks": [
+    {
+      "name": "S1 前置功能点",
+      "status": "PASS",
+      "note": "前置 F0.1 均已通过"
+    },
+    {
+      "name": "S2 模块单测",
+      "status": "SKIP",
+      "note": "本功能点无代码模块（文档型）"
+    },
+    {
+      "name": "S3 交付文件",
+      "status": "PASS",
+      "note": "2 个文件齐备"
+    },
+    {
+      "name": "S4 代码规范",
+      "status": "SKIP",
+      "note": "文档型功能点不适用"
+    },
+    {
+      "name": "S5 功能点命令",
+      "status": "SKIP",
+      "note": "未配置命令"
+    }
+  ],
+  "commands": [],
+  "notes": "由 scripts/feature_gate.py 自动生成，禁止手改"
+}
